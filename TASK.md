@@ -50,7 +50,7 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Green*: Seluruh link navigasi berfungsi pada `1440x900` dan `390x844` tanpa *horizontal overflow* dan dapat diakses via keyboard.
   - **Commit Target**: `feat(layout): build editorial navbar, mobile drawer, and manga hero spread (T-06)`
 
-- [ ] **T-07: Implementasi Project Showcase & Interactive Screenshot Lightbox**
+- [x] **T-07: Implementasi Project Showcase & Interactive Screenshot Lightbox**
   - **Persona**: `Frontend Design Engineer`
   - **Scope**: Membangun `SmartMedia.tsx` (anti-CLS + skeleton + error state jujur), `ProjectShowcase.tsx` (`<sakuga-tabs>` + `<sakuga-tooltip>`), dan `InteractiveLightbox.tsx` (multi-slide, navigasi keyboard, zoom, preload slide, dan banner kerahasiaan NDA untuk `BudgetControl`).
   - **Agentic-TDD**:
