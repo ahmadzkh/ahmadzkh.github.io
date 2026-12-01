@@ -66,7 +66,7 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Green*: Seluruh halaman sinkron EN/ID, nol `href="#"`, toast salin surel berfungsi penuh.
   - **Commit Target**: `feat(sections): complete experience timeline, hybrid credentials ledger, and contact toast (T-08)`
 
-- [ ] **T-09: Verifikasi Runtime End-to-End, Audit Aksesibilitas/Kontras, & Antislop Delivery Gate**
+- [x] **T-09: Verifikasi Runtime End-to-End, Audit Aksesibilitas/Kontras, & Antislop Delivery Gate**
   - **Persona**: `QA Verification Specialist`
   - **Scope**: Menjalankan `npm run lint`, `npm run build`, `check-docs.mjs`, dan verifikasi live preview Desktop (`1440x900`) + Mobile (`390x844`) di kedua tema dan bahasa, lalu menyusun laporan `walkthrough.md` + 4-Block `Antislop Delivery Gate`.
   - **Agentic-TDD**:

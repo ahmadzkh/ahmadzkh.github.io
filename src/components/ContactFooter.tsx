@@ -157,7 +157,7 @@ export function ContactFooter({ lang, copy }: ContactFooterProps) {
 
       <sakuga-toast
         ref={toastRef}
-        className="fixed bottom-20 left-4 z-50 md:bottom-6 md:left-6"
+        className="fixed right-4 bottom-20 z-50 md:right-6 md:bottom-6"
       />
     </>
   );

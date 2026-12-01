@@ -16,7 +16,7 @@ code_paths:
 ## 1. Runtime Stack
 - **Build Engine**: Vite 8 (`base: '/'`) + React 19 + TypeScript 6.
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) with semantic tokens in `src/index.css`.
-- **Motion & VFX**: 6 local zero-dependency Sakuga VFX Web Components (`button`, `tabs`, `toggle`, `toast`, `tooltip`, `progress`), replacing 21 legacy ReactBits components plus GSAP and Motion.
+- **Motion & VFX**: 4 local zero-dependency Sakuga VFX Web Components (`button`, `tabs`, `toast`, `tooltip`), replacing 21 legacy ReactBits components plus GSAP and Motion.
 
 ## 2. Compile-Time Visibility Separation
 Project entries use a TypeScript discriminated union:

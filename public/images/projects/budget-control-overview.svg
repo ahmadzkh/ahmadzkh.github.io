@@ -49,5 +49,5 @@
   <text x="790" y="472" fill="#111114" font-family="monospace" font-size="14">1,120,000,000</text>
   <rect x="990" y="454" width="120" height="26" fill="#F1EFE8" stroke="#111114" stroke-width="1.5"/>
   <text x="1050" y="472" fill="#111114" font-family="monospace" font-size="12" font-weight="700" text-anchor="middle">ON TRACK</text>
-  <text x="292" y="716" fill="#4A4A54" font-family="monospace" font-size="12">PLACEHOLDER BLUEPRINT: Replace /images/projects/budget-control-overview.svg with anonymized .webp capture when ready.</text>
+  <text x="292" y="716" fill="#4A4A54" font-family="monospace" font-size="12">SIMULATED PREVIEW: Representative ERP layout rendered with synthetic dummy figures under NDA.</text>
 </svg>

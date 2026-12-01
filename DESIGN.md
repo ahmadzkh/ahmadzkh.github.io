@@ -9,7 +9,7 @@
 - **Restraint Rules**:
   - Zero neon glows, zero gradient text (`bg-clip-text`), zero Aurora background canvases, zero decorative emojis, zero em-dashes.
   - Halftone screentone dot texture is strictly restricted to small focal accent panels (never page-wide).
-  - Exactly 6 functional Sakuga VFX custom elements are mounted (`button`, `tabs`, `toggle`, `toast`, `tooltip`, `progress`); decorative controls (`rating`, `slider`, `checkbox`, `radio`) are excluded.
+  - Exactly 4 functional Sakuga VFX custom elements are mounted (`button`, `tabs`, `toast`, `tooltip`); decorative or redundant controls (`rating`, `slider`, `checkbox`, `radio`, `progress`, 506 KB sprite `toggle`) are excluded.
 
 ## 2. Color Tokens (WCAG AA/AAA Verified)
 
