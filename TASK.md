@@ -34,7 +34,7 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Green*: Total aset `public/images/` < 1 MB, nol berkas yatim, seluruh gambar aktif berformat `.webp` / `.svg`.
   - **Commit Target**: `perf(assets): convert active media to webp and remove retired/orphan images (T-04)`
 
-- [ ] **T-05: Implementasi Kontrak Data Ketat (`projects.ts`, `profile.ts`, `credentials.ts`)**
+- [x] **T-05: Implementasi Kontrak Data Ketat (`projects.ts`, `profile.ts`, `credentials.ts`)**
   - **Persona**: `TypeScript Domain Architect`
   - **Scope**: Membangun `src/data/projects.ts` (*discriminated union* `InternalEnterpriseProject` vs `PublicProject`), `src/data/profile.ts` (PT GBC `Okt 2026 - Sekarang`, LepKom UG aktif, surel `ahmadzakyhnm@gmail.com`, matriks stack), dan `src/data/credentials.ts` (BNSP + slot BNSP terbaru, DBS 2025, Dicoding, Hackathon/Lomba, serta *Text Ledger* Progate 2020) dwibahasa EN/ID tanpa *em-dash*.
   - **Agentic-TDD**:

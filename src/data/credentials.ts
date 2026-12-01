@@ -1,0 +1,232 @@
+import type { LocalizedText } from "./types";
+
+export interface VisualCertificate {
+  readonly id: string;
+  readonly title: LocalizedText;
+  readonly issuer: string;
+  readonly year: string;
+  readonly category: "cloud" | "programming" | "competition";
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface CompetencyRecord {
+  readonly id: string;
+  readonly badge: string;
+  readonly title: LocalizedText;
+  readonly issuer: string;
+  readonly period: string;
+  readonly detail: LocalizedText;
+}
+
+export interface CourseLedgerItem {
+  readonly id: string;
+  readonly course: string;
+  readonly issuer: string;
+  readonly year: string;
+  readonly track: LocalizedText;
+}
+
+/**
+ * High-signal credentials, national competency certifications, and honors.
+ * Extensible: append upcoming BNSP certifications at the top of this array.
+ */
+export const COMPETENCY_RECORDS: readonly CompetencyRecord[] = [
+  {
+    id: "bnsp-rpl-2021",
+    badge: "BNSP NATIONAL",
+    title: {
+      en: "KKNI Level II Competency Certificate in Software Engineering",
+      id: "Sertifikat Kompetensi KKNI Level II Rekayasa Perangkat Lunak",
+    },
+    issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
+    period: "Dec 2021 - Dec 2024",
+    detail: {
+      en: "National vocational competency accreditation covering structured software analysis, web implementation, and database administration. Ready to list upcoming BNSP renewal credential.",
+      id: "Akreditasi kompetensi nasional mencakup analisis perangkat lunak terstruktur, implementasi web, dan administrasi basis data. Siap diperbarui dengan sertifikasi BNSP terbaru.",
+    },
+  },
+  {
+    id: "dbs-coding-camp-2025",
+    badge: "INTENSIVE BOOTCAMP",
+    title: {
+      en: "Coding Camp 2025 powered by DBS Foundation",
+      id: "Coding Camp 2025 powered by DBS Foundation",
+    },
+    issuer: "Dicoding Indonesia x DBS Foundation",
+    period: "Feb 2025 - Jun 2025",
+    detail: {
+      en: "Intensive Information Technology & Machine Learning cohort covering data processing, supervised modeling, and production capstone engineering.",
+      id: "Pelatihan intensif Teknologi Informasi dan Machine Learning mencakup pemrosesan data, pemodelan terawasi, dan rekayasa proyek capstone.",
+    },
+  },
+  {
+    id: "bekasi-mayor-2021",
+    badge: "1ST PLACE HONOR",
+    title: {
+      en: "1st Place, Bekasi Mayor Rotating Trophy Digital Competition",
+      id: "Juara 1 Lomba Digital Siswa Piala Bergilir Walikota Bekasi",
+    },
+    issuer: "Pemerintah Kota Bekasi",
+    period: "2021",
+    detail: {
+      en: "First place award in the Software Engineering division for functional full-stack web application delivery.",
+      id: "Penghargaan Juara 1 bidang Rekayasa Perangkat Lunak atas pengembangan aplikasi web fungsional menyeluruh.",
+    },
+  },
+] as const;
+
+/**
+ * Selected verifiable certificates rendered with lightweight .webp previews and Lightbox zoom.
+ */
+export const VISUAL_CERTIFICATES: readonly VisualCertificate[] = [
+  {
+    id: "hackathon-bpk",
+    title: {
+      en: "BPK RI National Hackathon E-Certificate",
+      id: "E-Sertifikat Hackathon BPK RI",
+    },
+    issuer: "Badan Pemeriksa Keuangan RI",
+    year: "2021",
+    category: "competition",
+    src: "/images/certificates/hackathon-bpk-ri.webp",
+    width: 1225,
+    height: 868,
+  },
+  {
+    id: "dicoding-aws",
+    title: {
+      en: "Cloud Practitioner Essentials (AWS Cloud)",
+      id: "Cloud Practitioner Essentials (AWS Cloud)",
+    },
+    issuer: "Dicoding Indonesia",
+    year: "2025",
+    category: "cloud",
+    src: "/images/certificates/dicoding-aws-cloud.webp",
+    width: 902,
+    height: 640,
+  },
+  {
+    id: "dicoding-python",
+    title: {
+      en: "Getting Started with Python Programming",
+      id: "Memulai Pemrograman dengan Python",
+    },
+    issuer: "Dicoding Indonesia",
+    year: "2025",
+    category: "programming",
+    src: "/images/certificates/dicoding-python.webp",
+    width: 1400,
+    height: 990,
+  },
+  {
+    id: "dicoding-js",
+    title: {
+      en: "JavaScript Programming Fundamentals",
+      id: "Belajar Dasar Pemrograman JavaScript",
+    },
+    issuer: "Dicoding Indonesia",
+    year: "2025",
+    category: "programming",
+    src: "/images/certificates/dicoding-javascript.webp",
+    width: 1400,
+    height: 988,
+  },
+] as const;
+
+/**
+ * Complete Progate 2020 foundational certifications presented as a structured text ledger (zero image overhead).
+ */
+export const PROGATE_LEDGER: readonly CourseLedgerItem[] = [
+  {
+    id: "progate-rsc",
+    course: "Ready, Set, Code! Batch II Completion",
+    issuer: "Progate",
+    year: "Nov 2020",
+    track: {
+      en: "Online Coding Bootcamp Cohort",
+      id: "Pelatihan Coding Daring Angkatan II",
+    },
+  },
+  {
+    id: "progate-react",
+    course: "React Study Track",
+    issuer: "Progate",
+    year: "2020",
+    track: {
+      en: "Component State, Props, & SPA Fundamentals",
+      id: "Dasar Komponen, State, Props, & SPA",
+    },
+  },
+  {
+    id: "progate-js",
+    course: "JavaScript (ES6) Study Track",
+    issuer: "Progate",
+    year: "2020",
+    track: {
+      en: "ES6 Syntax, Classes, & Functional Arrays",
+      id: "Sintaks ES6, Kelas, & Manipulasi Array",
+    },
+  },
+  {
+    id: "progate-php",
+    course: "PHP Study Track",
+    issuer: "Progate",
+    year: "2020",
+    track: {
+      en: "Server-Side Scripting & OOP Basics",
+      id: "Pemrograman Sisi Server & Dasar OOP",
+    },
+  },
+  {
+    id: "progate-python",
+    course: "Python Study Track",
+    issuer: "Progate",
+    year: "2020",
+    track: {
+      en: "Control Flow, Modules, & Object Modeling",
+      id: "Alur Kontrol, Modul, & Pemodelan Objek",
+    },
+  },
+  {
+    id: "progate-html-css",
+    course: "HTML & CSS Study Track",
+    issuer: "Progate",
+    year: "2020",
+    track: {
+      en: "Semantic Markup & Responsive Layouting",
+      id: "Markup Semantik & Tata Letak Responsif",
+    },
+  },
+  {
+    id: "progate-sass",
+    course: "SASS Study Track",
+    issuer: "Progate",
+    year: "2020",
+    track: {
+      en: "CSS Preprocessing, Mixins, & Variables",
+      id: "Preprosesor CSS, Mixin, & Variabel",
+    },
+  },
+  {
+    id: "progate-git",
+    course: "Git Study Track",
+    issuer: "Progate",
+    year: "2020",
+    track: {
+      en: "Branching, Commits, & Collaboration Flow",
+      id: "Percabangan, Commit, & Alur Kolaborasi",
+    },
+  },
+  {
+    id: "progate-cli",
+    course: "Command Line Study Track",
+    issuer: "Progate",
+    year: "2020",
+    track: {
+      en: "Unix Shell Navigation & File Operations",
+      id: "Navigasi Shell Unix & Operasi Berkas",
+    },
+  },
+] as const;
