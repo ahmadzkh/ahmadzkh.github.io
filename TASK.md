@@ -129,3 +129,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Watermark masih berupa teks SVG generik.
     - *Green*: Watermark logo Jababeka & Co. melapisi thumbnail dan Lightbox `BudgetControl` secara proporsional tanpa menutupi keterbacaan UI, serta `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `feat(security): replace BudgetControl watermark with Jababeka & Co. logo crest (T-16)`
+
+- [x] **T-17: Pemasangan 4 Tangkapan Layar Uji Dummy `BudgetControl ERP` (`.webp`)**
+  - **Persona**: `Performance Benchmarker` & `Frontend Developer`
+  - **Scope**: Mengambil 4 layar utama dari sesi Super Admin lokal (`Dashboard`, `Business Plans`, `Pricelist`, `Pending Approvals`), mengonversi ke `.webp` (`1280x794`, total `143,7 KB`), menghapus 4 placeholder SVG lama, dan memperbarui `src/data/projects.ts`.
+  - **Agentic-TDD**:
+    - *Red*: Galeri `BudgetControl` masih menggunakan 4 SVG blueprint simulasi.
+    - *Green*: Keempat slide merender tangkapan layar aplikasi nyata berdata dummy dengan watermark Jababeka & Co. serta proteksi anti-unduh, dan `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `feat(projects): replace BudgetControl blueprint placeholders with dummy-data WebP captures (T-17)`
