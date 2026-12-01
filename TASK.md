@@ -121,3 +121,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Preloader hanya menampilkan ikon statis tanpa efek orbit kursor.
     - *Green*: 10 kursor mengorbit mulus saat preloader aktif, menyebar saat selesai, hilang 100% setelah preloader tertutup, dan `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `feat(motion): add bounded sumi-ink cursor swarm inside preloader curtain (T-15)`
+
+- [x] **T-16: Watermark Logo Jababeka & Co. (`.webp`) dengan Opacity & Penempatan Terkalibrasi**
+  - **Persona**: `Frontend Design Engineer` & `Security Hardening Engineer`
+  - **Scope**: Mengonversi logo Jababeka & Co. ke `public/images/jababeka-watermark.webp` (`400x303`, `25.1 KB`) dan memperbarui `CompanyWatermark.tsx` dengan lapisan ubin diagonal (`opacity: 0.13`) serta jangkar tengah (`opacity: 0.22`) berbasis CSS background anti-drag.
+  - **Agentic-TDD**:
+    - *Red*: Watermark masih berupa teks SVG generik.
+    - *Green*: Watermark logo Jababeka & Co. melapisi thumbnail dan Lightbox `BudgetControl` secara proporsional tanpa menutupi keterbacaan UI, serta `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `feat(security): replace BudgetControl watermark with Jababeka & Co. logo crest (T-16)`
