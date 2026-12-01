@@ -82,7 +82,7 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Green*: Watermark diagonal perusahaan melapisi media internal dengan proteksi contextmenu/drag/save aktif, BNSP AI Jul 2026 tampil teratas, dan seluruh teks bebas redundansi.
   - **Commit Target**: `feat(content): update profile, add BNSP AI 2026 cert, and harden internal preview watermark (T-10)`
 
-- [ ] **T-11: Preloader `<sakuga-progress>` & Peningkatan Koreografi Animasi Editorial**
+- [x] **T-11: Preloader `<sakuga-progress>` & Peningkatan Koreografi Animasi Editorial**
   - **Persona**: `Frontend Design Engineer`
   - **Scope**: Mengintegrasikan `src/lib/sakuga/progress.js`, membuat `SakugaPreloader.tsx` pada setiap refresh halaman, membuat hook `useReveal.ts`, menyempurnakan animasi slide-in mobile drawer (`Navbar.tsx`), entrance bertahap Hero & seksi, serta transisi Lightbox yang lebih terasa.
   - **Agentic-TDD**:

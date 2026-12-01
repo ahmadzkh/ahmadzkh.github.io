@@ -5,6 +5,7 @@ import type { Lang } from "../data/types";
 import type { UiCopy } from "../data/uiCopy";
 import type { SakugaTabsElement } from "../lib/sakuga/register";
 import type { LightboxSession } from "./InteractiveLightbox";
+import { RevealPanel } from "./RevealPanel";
 import { SmartMedia } from "./SmartMedia";
 
 type FilterValue = "all" | "enterprise" | "public-ml";
@@ -119,10 +120,8 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
                   const mediaOnRight = idx % 2 === 1;
 
                   return (
-                    <article
-                      key={project.id}
-                      className="manga-panel grid grid-cols-1 overflow-hidden lg:grid-cols-12"
-                    >
+                    <RevealPanel key={project.id} delayMs={Math.min(idx * 70, 210)}>
+                      <article className="manga-panel manga-panel-hover grid grid-cols-1 overflow-hidden lg:grid-cols-12">
                       {/* Clickable Media Stage */}
                       <div
                         className={`relative min-w-0 border-b-2 border-[var(--ink-border)] lg:col-span-6 lg:border-b-0 ${
@@ -263,6 +262,7 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
                         </div>
                       </div>
                     </article>
+                    </RevealPanel>
                   );
                 })}
               </div>
@@ -277,13 +277,11 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
               </h3>
 
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                {selectedProjects.map((project) => {
+                {selectedProjects.map((project, idx) => {
                   const leadSlide = project.slides[0];
                   return (
-                    <article
-                      key={project.id}
-                      className="manga-panel flex min-w-0 flex-col overflow-hidden"
-                    >
+                    <RevealPanel key={project.id} delayMs={idx * 90}>
+                      <article className="manga-panel manga-panel-hover flex h-full min-w-0 flex-col overflow-hidden">
                       <button
                         type="button"
                         onClick={() => openProjectGallery(project, 0)}
@@ -347,6 +345,7 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
                         </div>
                       </div>
                     </article>
+                    </RevealPanel>
                   );
                 })}
               </div>

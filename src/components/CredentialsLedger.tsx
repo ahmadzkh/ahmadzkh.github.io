@@ -8,6 +8,7 @@ import {
 import type { Lang } from "../data/types";
 import type { UiCopy } from "../data/uiCopy";
 import type { LightboxSession } from "./InteractiveLightbox";
+import { RevealPanel } from "./RevealPanel";
 import { SmartMedia } from "./SmartMedia";
 
 interface CredentialsLedgerProps {
@@ -58,7 +59,8 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
           {copy.credentials.recordsHeading}
         </h3>
 
-        <div className="manga-panel grid grid-cols-1 divide-y-2 divide-[var(--ink-border)] md:grid-cols-2 md:divide-y-0">
+        <RevealPanel>
+          <div className="manga-panel grid grid-cols-1 divide-y-2 divide-[var(--ink-border)] md:grid-cols-2 md:divide-y-0">
           {COMPETENCY_RECORDS.map((rec, idx) => (
             <article
               key={rec.id}
@@ -87,7 +89,8 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
               </div>
             </article>
           ))}
-        </div>
+          </div>
+        </RevealPanel>
       </div>
 
       {/* Block 2: Verified Visual Certificates (.webp + Lightbox) */}
@@ -97,11 +100,9 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
         </h3>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {VISUAL_CERTIFICATES.map((cert) => (
-            <article
-              key={cert.id}
-              className="manga-panel flex min-w-0 flex-col overflow-hidden"
-            >
+          {VISUAL_CERTIFICATES.map((cert, idx) => (
+            <RevealPanel key={cert.id} delayMs={idx * 75}>
+              <article className="manga-panel manga-panel-hover flex h-full min-w-0 flex-col overflow-hidden">
               <button
                 type="button"
                 onClick={() => openCertificate(cert)}
@@ -132,6 +133,7 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
                 </p>
               </div>
             </article>
+            </RevealPanel>
           ))}
         </div>
       </div>

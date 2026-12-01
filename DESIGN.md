@@ -1,15 +1,15 @@
 # DESIGN.md: Sumi-Ink Manga Editorial + Sakuga VFX
 
-> **Design Read**: Reading this as an engineer case-study portfolio for technical recruiters and engineering leads, in a Sumi-Ink Manga Editorial + Sakuga VFX visual language, dial `ENERGY 3 / RHYTHM 3 / MOTION 2`.
+> **Design Read**: Reading this as an engineer case-study portfolio for technical recruiters and engineering leads, in a Sumi-Ink Manga Editorial + Sakuga VFX visual language, dial `ENERGY 3 / RHYTHM 3 / MOTION 3`.
 
 ## 1. Visual Identity & Style Override (`R-37`)
 
-- **Identity**: Japanese *tankobon* editorial print layout paired with tactile cel-shaded Sakuga VFX micro-interactions.
+- **Identity**: Japanese *tankobon* editorial print layout paired with tactile cel-shaded Sakuga VFX micro-interactions and a `<sakuga-progress>` preloader curtain.
 - **Explicit `R-37` Override**: Bold ink panel borders (`2px solid var(--ink-primary)`) and hard-offset cel-shaded drop shadows (`4px 4px 0` / `--sk-sh`) are explicitly approved by the product owner as core manga-editorial visual grammar.
 - **Restraint Rules**:
   - Zero neon glows, zero gradient text (`bg-clip-text`), zero Aurora background canvases, zero decorative emojis, zero em-dashes.
   - Halftone screentone dot texture is strictly restricted to small focal accent panels (never page-wide).
-  - Exactly 4 functional Sakuga VFX custom elements are mounted (`button`, `tabs`, `toast`, `tooltip`); decorative or redundant controls (`rating`, `slider`, `checkbox`, `radio`, `progress`, 506 KB sprite `toggle`) are excluded.
+  - Exactly 5 functional Sakuga VFX custom elements are mounted (`button`, `tabs`, `toast`, `tooltip`, `progress`); decorative or oversized controls (`rating`, `slider`, `checkbox`, `radio`, 506 KB sprite `toggle`) are excluded.
 
 ## 2. Color Tokens (WCAG AA/AAA Verified)
 
@@ -47,7 +47,7 @@
 
 ## 4. Layout Rhythm & Interactive Standards
 
-- **Dial**: `ENERGY 3 / RHYTHM 3 / MOTION 2`.
+- **Dial**: `ENERGY 3 / RHYTHM 3 / MOTION 3`.
 - **Composition Variety**:
   1. Asymmetric 12-column Hero Spread (8-col thesis + 4-col active PT GBC status panel with subtle halftone).
   2. Tiered Project Showcase: 4 Featured Case Studies (large editorial spreads with 16:10 media stage) + 2 Selected Works (compact side-by-side panels).

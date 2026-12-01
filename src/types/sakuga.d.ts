@@ -1,6 +1,7 @@
 import type { DetailedHTMLProps, HTMLAttributes, ReactNode } from "react";
 import type {
   SakugaButtonElement,
+  SakugaProgressElement,
   SakugaTabsElement,
   SakugaToastElement,
   SakugaTooltipElement,
@@ -36,6 +37,13 @@ declare module "react" {
           children?: ReactNode;
         },
         SakugaTooltipElement
+      >;
+      "sakuga-progress": DetailedHTMLProps<
+        HTMLAttributes<SakugaProgressElement> & {
+          value?: number | string;
+          label?: string;
+        },
+        SakugaProgressElement
       >;
     }
   }

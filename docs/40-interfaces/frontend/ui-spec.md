@@ -6,6 +6,8 @@ last_verified: 2026-12-01
 code_paths:
   - src/index.css
   - src/components/Navbar.tsx
+  - src/components/SakugaPreloader.tsx
+  - src/components/CompanyWatermark.tsx
   - src/components/ProjectShowcase.tsx
   - src/components/InteractiveLightbox.tsx
 ---
@@ -19,7 +21,8 @@ code_paths:
 ## 2. Interactive Screenshot Lightbox
 - Accessible modal dialog (`role="dialog"`, `aria-modal="true"`) supporting multi-slide project inspection.
 - Controls: Previous/Next buttons, keyboard `ArrowLeft`/`ArrowRight`/`Escape`, click-to-zoom (`1x` <-> `1.75x`), manga page counter (`PAGE 01 / 04`), and per-slide technical captions.
-- Confidentiality guard: Projects marked `internal-enterprise` render a persistent NDA simulated-data notice banner inside the Lightbox and hide all external demo/repository links.
+- Confidentiality guard: Projects marked `internal-enterprise` stamp a tiled diagonal corporate watermark over both thumbnail and zoomed Lightbox stages, disable right-click/drag/save shortcuts, veil the stage on window blur, display a concise single-line NDA label, and hide all external demo/repository links.
+- Page-load preloader: `SakugaPreloader` runs `<sakuga-progress>` on every page load/refresh before lifting smoothly to trigger the Hero staggered entrance.
 
 ## 3. 4-State UI Resilience
 - **Loading**: Paper-tone aspect-locked skeleton placeholder preventing Cumulative Layout Shift (CLS).

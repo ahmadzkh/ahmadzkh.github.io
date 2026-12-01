@@ -6,9 +6,10 @@ import type { UiCopy } from "../data/uiCopy";
 interface HeroSpreadProps {
   lang: Lang;
   copy: UiCopy;
+  ready: boolean;
 }
 
-export function HeroSpread({ lang, copy }: HeroSpreadProps) {
+export function HeroSpread({ lang, copy, ready }: HeroSpreadProps) {
   const handleScrollToProjects = () => {
     const el = document.getElementById("projects");
     if (el) {
@@ -17,21 +18,35 @@ export function HeroSpread({ lang, copy }: HeroSpreadProps) {
   };
 
   return (
-    <section id="top" className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-16">
+    <section
+      id="top"
+      className={`mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-16 ${
+        ready ? "hero-ready" : ""
+      }`}
+    >
       <div className="manga-panel grid grid-cols-1 overflow-hidden lg:grid-cols-12">
         {/* Left Main Thesis Panel */}
         <div className="flex min-w-0 flex-col justify-between gap-7 p-6 sm:p-10 lg:col-span-8">
           <div className="space-y-5">
-            <h1 className="text-[clamp(2.15rem,5.2vw,4rem)] font-extrabold italic leading-[1.03] tracking-[-0.03em] text-[var(--ink-primary)]">
+            <h1
+              style={{ transitionDelay: "70ms" }}
+              className="hero-stagger text-[clamp(2.15rem,5.2vw,4rem)] font-extrabold italic leading-[1.03] tracking-[-0.03em] text-[var(--ink-primary)]"
+            >
               {PROFILE.hero.headline[lang]}
             </h1>
 
-            <p className="max-w-[58ch] text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+            <p
+              style={{ transitionDelay: "160ms" }}
+              className="hero-stagger max-w-[58ch] text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg"
+            >
               {copy.hero.supportShort}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 pt-2">
+          <div
+            style={{ transitionDelay: "250ms" }}
+            className="hero-stagger flex flex-wrap items-center gap-5 pt-2"
+          >
             <sakuga-button
               className="sk-vermilion"
               onClick={handleScrollToProjects}
@@ -42,7 +57,7 @@ export function HeroSpread({ lang, copy }: HeroSpreadProps) {
             <a
               href={PROFILE.cvUrl}
               download
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--ink-primary)] underline decoration-2 underline-offset-4 transition-colors hover:text-[var(--accent-vermilion)]"
+              className="nav-ink-link inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-vermilion)]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               {PROFILE.hero.secondaryCta[lang]}
@@ -51,9 +66,12 @@ export function HeroSpread({ lang, copy }: HeroSpreadProps) {
         </div>
 
         {/* Right Editorial Manga Dossier Column */}
-        <aside className="manga-halftone flex min-w-0 flex-col justify-between gap-6 border-t-2 border-[var(--ink-border)] bg-[var(--surface-subtle)] p-6 lg:col-span-4 lg:border-t-0 lg:border-l-2">
+        <aside
+          style={{ transitionDelay: "330ms" }}
+          className="hero-stagger manga-halftone flex min-w-0 flex-col justify-between gap-6 border-t-2 border-[var(--ink-border)] bg-[var(--surface-subtle)] p-6 lg:col-span-4 lg:border-t-0 lg:border-l-2"
+        >
           <div className="flex items-center gap-4">
-            <div className="h-20 w-20 shrink-0 overflow-hidden border-2 border-[var(--ink-border)] bg-[var(--surface-panel)] shadow-[3px_3px_0_var(--ink-shadow)]">
+            <div className="h-20 w-20 shrink-0 overflow-hidden border-2 border-[var(--ink-border)] bg-[var(--surface-panel)] shadow-[3px_3px_0_var(--ink-shadow)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105">
               <img
                 src={PROFILE.photo.src}
                 alt={PROFILE.photo.alt}

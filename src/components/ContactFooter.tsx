@@ -4,6 +4,7 @@ import { PROFILE } from "../data/profile";
 import type { Lang } from "../data/types";
 import type { UiCopy } from "../data/uiCopy";
 import type { SakugaButtonElement, SakugaToastElement } from "../lib/sakuga/register";
+import { RevealPanel } from "./RevealPanel";
 
 interface ContactFooterProps {
   lang: Lang;
@@ -49,7 +50,8 @@ export function ContactFooter({ lang, copy }: ContactFooterProps) {
         aria-labelledby="contact-heading"
         className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
       >
-        <div className="manga-panel grid grid-cols-1 overflow-hidden lg:grid-cols-12">
+        <RevealPanel>
+          <div className="manga-panel grid grid-cols-1 overflow-hidden lg:grid-cols-12">
           <div className="space-y-5 p-6 sm:p-10 lg:col-span-7">
             <h2
               id="contact-heading"
@@ -138,7 +140,8 @@ export function ContactFooter({ lang, copy }: ContactFooterProps) {
               </a>
             </div>
           </div>
-        </div>
+          </div>
+        </RevealPanel>
       </section>
 
       <footer className="border-t-2 border-[var(--ink-border)] bg-[var(--surface-subtle)] pb-24 pt-8 md:pb-10">

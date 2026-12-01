@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ContactFooter } from "./components/ContactFooter";
 import { CredentialsLedger } from "./components/CredentialsLedger";
 import { ExperienceAndStack } from "./components/ExperienceAndStack";
@@ -6,6 +6,7 @@ import { HeroSpread } from "./components/HeroSpread";
 import { InteractiveLightbox, type LightboxSession } from "./components/InteractiveLightbox";
 import { Navbar } from "./components/Navbar";
 import { ProjectShowcase } from "./components/ProjectShowcase";
+import { SakugaPreloader } from "./components/SakugaPreloader";
 import type { Lang } from "./data/types";
 import { UI_COPY } from "./data/uiCopy";
 
@@ -20,8 +21,12 @@ export default function App() {
   const [lang, setLang] = useState<Lang>("en");
   const [theme, setTheme] = useState<"light" | "dark">(getInitialTheme);
   const [lightboxSession, setLightboxSession] = useState<LightboxSession | null>(null);
+  const [preloaderDone, setPreloaderDone] = useState(false);
 
   const copy = UI_COPY[lang];
+  const handlePreloaderFinish = useCallback(() => {
+    setPreloaderDone(true);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -38,6 +43,8 @@ export default function App() {
 
   return (
     <div className="min-h-dvh bg-[var(--surface-paper)] text-[var(--ink-primary)]">
+      <SakugaPreloader copy={copy} onFinish={handlePreloaderFinish} />
+
       <Navbar
         lang={lang}
         onToggleLang={() => setLang((cur) => (cur === "en" ? "id" : "en"))}
@@ -47,7 +54,7 @@ export default function App() {
       />
 
       <main id="main-content">
-        <HeroSpread lang={lang} copy={copy} />
+        <HeroSpread lang={lang} copy={copy} ready={preloaderDone} />
         <ProjectShowcase
           lang={lang}
           copy={copy}

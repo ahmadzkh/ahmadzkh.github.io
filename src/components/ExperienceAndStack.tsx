@@ -1,6 +1,7 @@
 import { PROFILE } from "../data/profile";
 import type { Lang } from "../data/types";
 import type { UiCopy } from "../data/uiCopy";
+import { RevealPanel } from "./RevealPanel";
 
 interface ExperienceAndStackProps {
   lang: Lang;
@@ -25,7 +26,7 @@ export function ExperienceAndStack({ lang, copy }: ExperienceAndStackProps) {
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
         {/* Left 7 Columns: Work Timeline & Education */}
-        <div className="min-w-0 space-y-10 lg:col-span-7">
+        <RevealPanel className="min-w-0 space-y-10 lg:col-span-7">
           <div>
             <h3 className="font-mono text-sm font-bold uppercase tracking-wider text-[var(--ink-muted)]">
               {copy.experience.workHeading}
@@ -112,11 +113,11 @@ export function ExperienceAndStack({ lang, copy }: ExperienceAndStackProps) {
               ))}
             </div>
           </div>
-        </div>
+        </RevealPanel>
 
         {/* Right 5 Columns: Profile Note & Structured Capability Matrix */}
-        <aside className="min-w-0 lg:col-span-5">
-          <div className="manga-panel divide-y-2 divide-[var(--ink-border)]">
+        <RevealPanel delayMs={120} className="min-w-0 lg:col-span-5">
+          <aside className="manga-panel divide-y-2 divide-[var(--ink-border)]">
             <div className="bg-[var(--surface-subtle)] p-6">
               <p className="text-base leading-relaxed text-[var(--ink-primary)]">
                 {PROFILE.about.bio[lang]}
@@ -155,8 +156,8 @@ export function ExperienceAndStack({ lang, copy }: ExperienceAndStackProps) {
                 ))}
               </ul>
             </div>
-          </div>
-        </aside>
+          </aside>
+        </RevealPanel>
       </div>
     </section>
   );
