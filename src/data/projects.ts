@@ -186,8 +186,8 @@ export const PROJECTS: readonly PortfolioProject[] = [
       {
         id: "sentirank-main",
         src: "/images/projects/sentirank.webp",
-        width: 640,
-        height: 360,
+        width: 1008,
+        height: 640,
         alt: {
           en: "SentiRank decision-support dashboard showing aspect sentiment breakdown and priority ranking",
           id: "Dasbor SentiRank menampilkan klasifikasi sentimen aspek dan peringkat prioritas",
@@ -235,8 +235,8 @@ export const PROJECTS: readonly PortfolioProject[] = [
       {
         id: "pytricity-main",
         src: "/images/projects/pytricity.webp",
-        width: 1440,
-        height: 810,
+        width: 1008,
+        height: 640,
         alt: {
           en: "Pytricity electricity billing web application interface",
           id: "Antarmuka aplikasi pembayaran listrik pascabayar Pytricity",
@@ -283,8 +283,8 @@ export const PROJECTS: readonly PortfolioProject[] = [
       {
         id: "hris-main",
         src: "/images/projects/hris-lepkom.webp",
-        width: 1264,
-        height: 625,
+        width: 1008,
+        height: 640,
         alt: {
           en: "HRIS LepKom human resource and scheduling management screen",
           id: "Tampilan sistem pengelolaan SDM dan jadwal HRIS LepKom",
@@ -330,8 +330,8 @@ export const PROJECTS: readonly PortfolioProject[] = [
       {
         id: "mandiri-main",
         src: "/images/projects/mandiri-alumunium.webp",
-        width: 640,
-        height: 360,
+        width: 1008,
+        height: 640,
         alt: {
           en: "Mandiri Alumunium business landing page showcase",
           id: "Tampilan halaman utama profil usaha Mandiri Alumunium",

@@ -89,3 +89,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Halaman langsung tampil tanpa preloader Sakuga Progress dan mobile drawer terbuka seketika tanpa animasi slide.
     - *Green*: Preloader `<sakuga-progress>` berjalan hingga 100% lalu terangkat mulus, mobile drawer meluncur halus dengan stagger link, dan seluruh pengujian runtime `0 console errors`.
   - **Commit Target**: `feat(motion): add sakuga-progress preloader and elevate editorial motion choreography (T-11)`
+
+- [x] **T-12: Pembaruan Tangkapan Layar Live Produksi (`.webp`) untuk Showcase Proyek Publik**
+  - **Persona**: `Performance Benchmarker` & `Frontend Developer`
+  - **Scope**: Mengambil tangkapan layar halaman depan terbaru dari website produksi (`Pytricity` Next.js, `SentiRank`, `HRIS LepKom`, `Mandiri Alumunium`), mengonversi ke `.webp` bebas scrollbar (`1008x640`, total `111 KB`), mempertahankan `Re:BestMajor` saat Streamlit sleeping, serta menyelaraskan dimensi di `src/data/projects.ts`.
+  - **Agentic-TDD**:
+    - *Red*: Screenshot `Pytricity` masih memakai versi PHP lama dan resolusi `SentiRank`/`Mandiri Alumunium` masih `640x360`.
+    - *Green*: Seluruh 4 proyek publik aktif merender tampilan produksi terbaru (`1008x640` `.webp`), `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `perf(assets): refresh public project showcase captures from live deployments (T-12)`
