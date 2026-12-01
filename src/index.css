@@ -269,6 +269,33 @@
   animation: lightboxSlideIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Preloader-Only Sumi-Ink Cursor Swarm Orbit */
+@keyframes swarmOrbitCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes swarmOrbitCcw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.swarm-ring-inner {
+  animation: swarmOrbitCw 4.2s linear infinite;
+}
+
+.swarm-ring-outer {
+  animation: swarmOrbitCcw 6.4s linear infinite;
+}
+
 /* Sakuga Custom Element Ergonomic Overrides */
 sakuga-button::part(button) {
   font-family: var(--font-sans);

@@ -113,3 +113,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Periode `bnsp-rpl-2021` belum mencantumkan label masa berlaku 3 tahun.
     - *Green*: Kedua entri BNSP menampilkan format konsisten dwibahasa dan `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `fix(credentials): add Valid 3 Years label to BNSP Level II entry (T-14)`
+
+- [x] **T-15: Penambahan Efek Sumi-Ink Cursor Swarm Terbatas di Dalam Preloader (Plan B)**
+  - **Persona**: `Frontend Design Engineer`
+  - **Scope**: Menambahkan kawanan 10 kursor tinta (`--ink-primary` & `--accent-vermilion`) yang mengorbit monogram `AZH` lalu pecah menyebar saat tirai `SakugaPreloader` terangkat, tanpa meninggalkan kursor mengambang di halaman utama.
+  - **Agentic-TDD**:
+    - *Red*: Preloader hanya menampilkan ikon statis tanpa efek orbit kursor.
+    - *Green*: 10 kursor mengorbit mulus saat preloader aktif, menyebar saat selesai, hilang 100% setelah preloader tertutup, dan `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `feat(motion): add bounded sumi-ink cursor swarm inside preloader curtain (T-15)`
