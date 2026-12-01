@@ -18,7 +18,7 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Green*: `npm run lint` dan `npm run build` mengembalikan `exit code 0`, serta `dist/.nojekyll` terbentuk otomatis.
   - **Commit Target**: `build(core): setup tailwind v4, purge unused reactbits/gsap, and harden deploy workflow (T-02)`
 
-- [ ] **T-03: Integrasi Lokal 6 Web Components Sakuga VFX & Sistem Token Sumi-Ink**
+- [x] **T-03: Integrasi Lokal 6 Web Components Sakuga VFX & Sistem Token Sumi-Ink**
   - **Persona**: `Frontend Design Engineer`
   - **Scope**: Menambahkan modul lokal `src/lib/sakuga/` (`button`, `tabs`, `toggle`, `toast`, `tooltip`, `progress`), deklarasi tipe `src/types/sakuga.d.ts`, dan sistem token Light/Dark + `--sk-*` serta utilitas *halftone* & `prefers-reduced-motion` di `src/index.css`.
   - **Agentic-TDD**:
