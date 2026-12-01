@@ -10,7 +10,7 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Green*: Validator `check-docs.mjs` mengembalikan `exit code 0` (`0 errors, 0 warnings`).
   - **Commit Target**: `docs(ssot): initialize DESIGN.md, AGENTS.md, TASK.md, and blueprint v2 docs (T-01)`
 
-- [ ] **T-02: Migrasi Tailwind CSS v4, Pembersihan Dead Code, & Hardening Pipeline Deploy**
+- [x] **T-02: Migrasi Tailwind CSS v4, Pembersihan Dead Code, & Hardening Pipeline Deploy**
   - **Persona**: `DevOps Automator` & `Frontend Developer`
   - **Scope**: Memasang `tailwindcss` + `@tailwindcss/vite`, menghapus `gsap`, `@gsap/react`, `motion`, menghapus 21 berkas `src/components/reactbits/*` serta duplikat PDF `.hermes/`, memperbarui `vite.config.ts` (`base: '/'`), `index.html`, membuat `public/.nojekyll`, dan memperketat `.github/workflows/deploy.yml` (`npm ci` + `npm run lint`).
   - **Agentic-TDD**:

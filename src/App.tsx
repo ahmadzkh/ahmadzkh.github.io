@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
 import { content, Lang } from "./data/content";
-import Aurora from "./components/reactbits/Aurora";
-import SplitText from "./components/reactbits/SplitText";
-import SpotlightCard from "./components/reactbits/SpotlightCard";
 import { Mail, Phone, MapPin, Download, ArrowRight } from "lucide-react";
 
 const GithubIcon = () => (
@@ -56,12 +53,9 @@ function Navbar({ lang, setLang, t }: { lang: Lang; setLang: (l: Lang) => void; 
 function Hero({ t }: { t: any }) {
   return (
     <section id="home" className="hero">
-      <div className="hero-bg">
-        <Aurora colorStops={["#00e5ff", "#ff00ff", "#a855f7", "#00e5ff"]} speed={1.2} blur={100} />
-      </div>
       <div className="hero-content">
         <p className="hero-greeting">{t.hero.greeting}</p>
-        <h1><SplitText text={t.hero.name} stagger={0.03} delay={0.2} /></h1>
+        <h1>{t.hero.name}</h1>
         <p className="hero-role">{t.hero.role}</p>
         <p className="hero-tagline">{t.hero.tagline}</p>
         <div className="hero-cta">
@@ -121,17 +115,17 @@ function Projects({ t, onLightbox }: { t: any; onLightbox: (src: string, alt: st
             const imgSrc = p.img.startsWith("http") ? p.img : `/images/projects/${p.img}`;
             const isLive = p.link && p.link !== "#";
             return (
-              <SpotlightCard key={i} className="project-card" spotlightColor="rgba(0,229,255,0.15)">
+              <div key={i} className="glass-card project-card">
                 <div className="card-inner">
                   <img src={imgSrc} alt={p.name} className="card-img" onClick={() => onLightbox(imgSrc, p.name)} role="button" title="View full image" onError={(e) => { e.currentTarget.src = "/images/projects/landpage_pytricity.png"; }} />
                   <div className="card-body">
                     <h3>{p.name}</h3>
                     <p>{p.desc}</p>
                     <div className="project-tags">{p.tags.map((tag: string, j: number) => <span key={j} className="tag">{tag}</span>)}</div>
-                    {isLive && <a href={p.link} target="_blank" rel="noreferrer" className="project-link">View Live →</a>}
+                    {isLive && <a href={p.link} target="_blank" rel="noreferrer" className="project-link">View Live</a>}
                   </div>
                 </div>
-              </SpotlightCard>
+              </div>
             );
           })}
         </div>
