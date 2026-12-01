@@ -42,7 +42,7 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Green*: `tsc -b` lolos 100%, nol karakter *em-dash* di seluruh `src/data/`.
   - **Commit Target**: `feat(data): add strict bilingual data contracts for projects, profile, and credentials (T-05)`
 
-- [ ] **T-06: Implementasi Shell Navigasi Responsif, Mobile Drawer, & Hero Manga Spread**
+- [x] **T-06: Implementasi Shell Navigasi Responsif, Mobile Drawer, & Hero Manga Spread**
   - **Persona**: `Frontend Developer`
   - **Scope**: Membangun `Navbar.tsx` (navigasi desktop 1 baris, mobile drawer sheet `< 768px`, `<sakuga-toggle>` EN/ID & Light/Dark), sticky mobile CTA bar, dan `HeroSpread.tsx`.
   - **Agentic-TDD**:
