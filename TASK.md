@@ -105,3 +105,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Tautan GitHub `Pytricity` masih menunjuk ke `/pytrcity` dan cache browser masih menyajikan gambar lama.
     - *Green*: Tautan GitHub menunjuk ke `https://github.com/ahmadzkh/Pytricity-2.0`, `pytricity.webp?v=2` merender tampilan Vercel terbaru, dan `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `fix(projects): point Pytricity repo to Pytricity-2.0 and cache-bust live thumbnails (T-13)`
+
+- [x] **T-14: Penyeragaman Label Masa Berlaku `(Valid 3 Years)` pada Sertifikasi BNSP KKNI Level II**
+  - **Persona**: `Frontend Developer`
+  - **Scope**: Menambahkan keterangan `(Valid 3 Years)` / `(Berlaku 3 Tahun)` pada entri `bnsp-rpl-2021` di `src/data/credentials.ts` agar konsisten dengan entri `bnsp-ai-ads-2026`.
+  - **Agentic-TDD**:
+    - *Red*: Periode `bnsp-rpl-2021` belum mencantumkan label masa berlaku 3 tahun.
+    - *Green*: Kedua entri BNSP menampilkan format konsisten dwibahasa dan `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `fix(credentials): add Valid 3 Years label to BNSP Level II entry (T-14)`

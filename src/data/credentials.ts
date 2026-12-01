@@ -58,8 +58,8 @@ export const COMPETENCY_RECORDS: readonly CompetencyRecord[] = [
     },
     issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
     period: {
-      en: "Dec 2021 - Dec 2024",
-      id: "Des 2021 - Des 2024",
+      en: "Dec 2021 - Dec 2024 (Valid 3 Years)",
+      id: "Des 2021 - Des 2024 (Berlaku 3 Tahun)",
     },
     detail: {
       en: "National vocational competency accreditation covering structured software analysis, object-oriented web implementation, and relational database administration.",
