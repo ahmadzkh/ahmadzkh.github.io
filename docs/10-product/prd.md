@@ -6,7 +6,9 @@ last_verified: 2026-12-01
 code_paths:
   - index.html
   - src/App.tsx
-  - src/data/content.ts
+  - src/data/profile.ts
+  - src/data/projects.ts
+  - src/data/credentials.ts
 ---
 
 # Product Requirements Document (PRD)

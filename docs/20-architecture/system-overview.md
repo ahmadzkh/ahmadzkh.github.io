@@ -7,6 +7,8 @@ code_paths:
   - package.json
   - vite.config.ts
   - src/App.tsx
+  - src/data/projects.ts
+  - src/lib/sakuga/register.ts
 ---
 
 # System Overview

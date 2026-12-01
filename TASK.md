@@ -58,7 +58,7 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Green*: Pemisahan `Internal Enterprise` vs `Public` terverifikasi di DOM dan uji 4-state lolos penuh.
   - **Commit Target**: `feat(projects): implement tiered project showcase and multi-slide interactive lightbox (T-07)`
 
-- [ ] **T-08: Implementasi Seksi Pengalaman, Matriks Stack, Kredensial Hibrida, & Kontak**
+- [x] **T-08: Implementasi Seksi Pengalaman, Matriks Stack, Kredensial Hibrida, & Kontak**
   - **Persona**: `Frontend Developer`
   - **Scope**: Membangun `ExperienceAndStack.tsx`, `CredentialsLedger.tsx` (pratinjau `.webp` sertifikat utama + buku besar teks Progate & BNSP), `ContactFooter.tsx` (`<sakuga-toast>` salin email `ahmadzakyhnm@gmail.com`), merakit `App.tsx`, dan memperbarui `code_paths` di `docs/`.
   - **Agentic-TDD**:

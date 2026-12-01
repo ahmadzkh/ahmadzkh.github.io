@@ -5,7 +5,9 @@ owner: Ahmad Zaky Humami
 last_verified: 2026-12-01
 code_paths:
   - src/index.css
-  - src/App.tsx
+  - src/components/Navbar.tsx
+  - src/components/ProjectShowcase.tsx
+  - src/components/InteractiveLightbox.tsx
 ---
 
 # Frontend Interface Specification
