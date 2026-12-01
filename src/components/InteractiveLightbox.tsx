@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, ShieldAlert, X, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronLeft, ChevronRight, Lock, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { ProjectSlide } from "../data/projects";
 import type { Lang, LocalizedText } from "../data/types";
 import type { UiCopy } from "../data/uiCopy";
+import { CompanyWatermark } from "./CompanyWatermark";
 
 export interface LightboxSession {
   readonly title: string;
   readonly slides: readonly ProjectSlide[];
   readonly initialIndex?: number;
   readonly confidentialityNotice?: LocalizedText;
+  readonly watermarkLabel?: string;
 }
 
 interface InteractiveLightboxProps {
@@ -26,11 +28,17 @@ export function InteractiveLightbox({
 }: InteractiveLightboxProps) {
   const [index, setIndex] = useState(session?.initialIndex ?? 0);
   const [zoomed, setZoomed] = useState(false);
+  const [windowVeiled, setWindowVeiled] = useState(false);
+  const [guardHint, setGuardHint] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  const isProtected = Boolean(session?.watermarkLabel);
 
   useEffect(() => {
     setIndex(session?.initialIndex ?? 0);
     setZoomed(false);
+    setWindowVeiled(false);
+    setGuardHint(false);
   }, [session]);
 
   const total = session?.slides.length ?? 0;
@@ -47,6 +55,11 @@ export function InteractiveLightbox({
     setIndex((cur) => (cur + 1) % total);
   }, [total]);
 
+  const triggerGuardHint = useCallback(() => {
+    setGuardHint(true);
+    window.setTimeout(() => setGuardHint(false), 2400);
+  }, []);
+
   useEffect(() => {
     if (!session) return;
     const prevFocused = document.activeElement as HTMLElement | null;
@@ -55,20 +68,54 @@ export function InteractiveLightbox({
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      else if (e.key === "ArrowLeft") goPrev();
-      else if (e.key === "ArrowRight") goNext();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        goPrev();
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        goNext();
+        return;
+      }
+      if (isProtected) {
+        const keyLower = e.key.toLowerCase();
+        const isSaveOrPrint = (e.ctrlKey || e.metaKey) && (keyLower === "s" || keyLower === "p");
+        const isPrintScreen = e.key === "PrintScreen";
+        if (isSaveOrPrint || isPrintScreen) {
+          e.preventDefault();
+          triggerGuardHint();
+        }
+      }
     };
+
+    const onBlur = () => {
+      if (isProtected) setWindowVeiled(true);
+    };
+    const onFocus = () => {
+      if (isProtected) setWindowVeiled(false);
+    };
+    const onVisibilityChange = () => {
+      if (isProtected) setWindowVeiled(document.hidden);
+    };
+
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("blur", onBlur);
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("blur", onBlur);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       prevFocused?.focus();
     };
-  }, [session, onClose, goPrev, goNext]);
+  }, [session, onClose, goPrev, goNext, isProtected, triggerGuardHint]);
 
-  // Preload adjacent slides for instant transitions
   useEffect(() => {
     if (!session || total <= 1) return;
     const nextSlide = session.slides[(index + 1) % total];
@@ -85,15 +132,26 @@ export function InteractiveLightbox({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6"
+      className="lightbox-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"
       onClick={onClose}
+      onContextMenu={
+        isProtected
+          ? (e) => {
+              e.preventDefault();
+              triggerGuardHint();
+            }
+          : undefined
+      }
     >
       <div
-        className="flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden border-2 border-[var(--ink-border)] bg-[var(--surface-paper)] shadow-[8px_8px_0_var(--ink-shadow)]"
+        className={`lightbox-dialog flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden border-2 border-[var(--ink-border)] bg-[var(--surface-paper)] shadow-[8px_8px_0_var(--ink-shadow)] ${
+          isProtected ? "protected-media select-none" : ""
+        }`}
         onClick={(e) => e.stopPropagation()}
+        onDragStart={isProtected ? (e) => e.preventDefault() : undefined}
       >
         {/* Top Control Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[var(--ink-border)] bg-[var(--surface-panel)] px-4 py-3">
@@ -107,6 +165,12 @@ export function InteractiveLightbox({
             <span className="shrink-0 border border-[var(--ink-border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-[var(--ink-primary)]">
               {copy.lightbox.pageLabel(index + 1, total)}
             </span>
+            {isProtected && (
+              <span className="hidden items-center gap-1 border border-[var(--accent-vermilion)] bg-[var(--accent-vermilion-soft)] px-2 py-0.5 font-mono text-xs font-extrabold text-[var(--accent-vermilion)] sm:inline-flex">
+                <Lock className="h-3 w-3" aria-hidden="true" />
+                {copy.lightbox.protectedTag}
+              </span>
+            )}
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -141,19 +205,18 @@ export function InteractiveLightbox({
           </div>
         </div>
 
-        {/* NDA / Simulated Data Confidentiality Notice */}
-        {(session.confidentialityNotice || current.isSimulatedDummy) && (
-          <div className="flex items-start gap-2.5 border-b-2 border-[var(--ink-border)] bg-[var(--accent-vermilion-soft)] px-4 py-2.5 text-sm text-[var(--ink-primary)]">
-            <ShieldAlert
-              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-vermilion)]"
-              aria-hidden="true"
-            />
-            <p className="font-medium leading-snug">
-              <strong className="mr-2 font-mono text-xs font-extrabold text-[var(--accent-vermilion)]">
-                [{copy.lightbox.simulatedTag}]
-              </strong>
-              {session.confidentialityNotice ? session.confidentialityNotice[lang] : ""}
-            </p>
+        {/* Compact Single-Line Confidentiality Strip (Internal Only) */}
+        {isProtected && session.confidentialityNotice && (
+          <div className="flex items-center justify-between gap-3 border-b border-[var(--ink-hairline)] bg-[var(--surface-subtle)] px-4 py-1.5 font-mono text-xs text-[var(--ink-muted)]">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink-primary)]">
+              <Lock className="h-3.5 w-3.5 text-[var(--accent-vermilion)]" aria-hidden="true" />
+              {session.confidentialityNotice[lang]}
+            </span>
+            {guardHint && (
+              <span className="font-bold text-[var(--accent-vermilion)]">
+                {copy.lightbox.protectedSaveBlocked}
+              </span>
+            )}
           </div>
         )}
 
@@ -164,25 +227,41 @@ export function InteractiveLightbox({
               type="button"
               onClick={goPrev}
               aria-label={copy.lightbox.prev}
-              className="manga-spring-btn sticky left-2 z-10 inline-flex h-11 w-11 shrink-0 items-center justify-center border-2 border-[var(--ink-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] shadow-[3px_3px_0_var(--ink-shadow)]"
+              className="manga-spring-btn sticky left-2 z-20 inline-flex h-11 w-11 shrink-0 items-center justify-center border-2 border-[var(--ink-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] shadow-[3px_3px_0_var(--ink-shadow)]"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
           )}
 
-          <div className="flex flex-1 items-center justify-center px-2">
+          <div
+            onClick={() => setZoomed((z) => !z)}
+            className={`lightbox-slide relative mx-2 inline-flex items-center justify-center overflow-hidden border-2 border-[var(--ink-border)] bg-white ${
+              zoomed ? "w-[165%] max-w-none cursor-zoom-out" : "cursor-zoom-in"
+            }`}
+            key={current.id}
+          >
             <img
               src={current.src}
               alt={current.alt[lang]}
               width={current.width}
               height={current.height}
-              onClick={() => setZoomed((z) => !z)}
-              className={`border-2 border-[var(--ink-border)] bg-white transition-transform duration-200 ${
-                zoomed
-                  ? "w-[165%] max-w-none cursor-zoom-out"
-                  : "max-h-[60dvh] w-auto max-w-full cursor-zoom-in object-contain"
+              draggable={!isProtected}
+              className={`block transition-all duration-300 ${
+                zoomed ? "w-full max-w-none" : "max-h-[60dvh] w-auto max-w-full object-contain"
+              } ${isProtected ? "pointer-events-none select-none" : ""} ${
+                windowVeiled ? "blur-xl opacity-25" : ""
               }`}
             />
+
+            {session.watermarkLabel && <CompanyWatermark label={session.watermarkLabel} />}
+
+            {windowVeiled && isProtected && (
+              <div className="absolute inset-0 z-20 flex items-center justify-center bg-[var(--surface-paper)]/75 p-4 text-center">
+                <p className="border-2 border-[var(--ink-border)] bg-[var(--surface-panel)] px-4 py-2 font-mono text-xs font-bold text-[var(--ink-primary)] shadow-[3px_3px_0_var(--ink-shadow)]">
+                  {copy.lightbox.windowBlurShield}
+                </p>
+              </div>
+            )}
           </div>
 
           {total > 1 && (
@@ -190,7 +269,7 @@ export function InteractiveLightbox({
               type="button"
               onClick={goNext}
               aria-label={copy.lightbox.next}
-              className="manga-spring-btn sticky right-2 z-10 inline-flex h-11 w-11 shrink-0 items-center justify-center border-2 border-[var(--ink-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] shadow-[3px_3px_0_var(--ink-shadow)]"
+              className="manga-spring-btn sticky right-2 z-20 inline-flex h-11 w-11 shrink-0 items-center justify-center border-2 border-[var(--ink-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] shadow-[3px_3px_0_var(--ink-shadow)]"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -221,7 +300,7 @@ export function InteractiveLightbox({
                       setIndex(idx);
                     }}
                     aria-current={isActive ? "true" : undefined}
-                    className={`min-h-9 border-2 px-3 font-mono text-xs font-bold tabular-nums transition-colors ${
+                    className={`manga-spring-btn min-h-9 border-2 px-3 font-mono text-xs font-bold tabular-nums ${
                       isActive
                         ? "border-[var(--ink-border)] bg-[var(--accent-vermilion)] text-white"
                         : "border-[var(--ink-border)] bg-[var(--surface-subtle)] text-[var(--ink-primary)] hover:bg-[var(--surface-paper)]"

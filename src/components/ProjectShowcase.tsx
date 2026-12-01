@@ -55,6 +55,8 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
       initialIndex: slideIndex,
       confidentialityNotice:
         project.visibility === "internal-enterprise" ? project.confidentialityNotice : undefined,
+      watermarkLabel:
+        project.visibility === "internal-enterprise" ? project.watermarkLabel : undefined,
     });
   };
 
@@ -141,7 +143,8 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
                             width={leadSlide.width}
                             height={leadSlide.height}
                             aspectClass="aspect-[16/10] lg:h-full lg:aspect-auto"
-                            imgClassName="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                            imgClassName="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                            protectedWatermark={isInternal ? project.watermarkLabel : undefined}
                             errorTitle={copy.projects.imageErrorTitle}
                             errorHint={copy.projects.imageErrorHint}
                           />
@@ -205,8 +208,8 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
                           </ul>
 
                           {isInternal && (
-                            <p className="border border-[var(--ink-hairline)] bg-[var(--surface-subtle)] px-3 py-2 text-sm font-medium text-[var(--ink-muted)]">
-                              {project.confidentialityNotice[lang]}
+                            <p className="font-mono text-xs font-semibold text-[var(--ink-muted)]">
+                              {copy.projects.protectedNoticeShort}
                             </p>
                           )}
                         </div>

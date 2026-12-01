@@ -1,5 +1,10 @@
 import type { LocalizedList, LocalizedText } from "./types";
 
+export interface RoleProgression {
+  readonly role: LocalizedText;
+  readonly period: LocalizedText;
+}
+
 export interface ExperienceItem {
   readonly id: string;
   readonly role: LocalizedText;
@@ -7,6 +12,7 @@ export interface ExperienceItem {
   readonly location: string;
   readonly period: LocalizedText;
   readonly active?: boolean;
+  readonly progression?: readonly RoleProgression[];
   readonly summary: LocalizedText;
   readonly highlights: LocalizedList;
 }
@@ -68,30 +74,26 @@ export const PROFILE = {
       id: "Unduh CV (PDF)",
     },
     activePanel: {
-      heading: {
-        en: "ACTIVE ASSIGNMENT",
-        id: "PENUGASAN AKTIF",
-      },
       role: "Software Developer Intern",
       org: "PT Grahabuana Cikarang (Jababeka Group)",
       program: {
-        en: "Maganghub Kemnaker Program (Oct 2026 - Mar 2027)",
-        id: "Program Maganghub Kemnaker (Okt 2026 - Mar 2027)",
+        en: "Maganghub Kemnaker Batch 2 2026 (Oct 2026 - Mar 2027)",
+        id: "Batch 2 Maganghub Kemnaker 2026 (Okt 2026 - Mar 2027)",
       },
-      projectLine: {
-        en: "Primary System: BudgetControl Enterprise ERP",
-        id: "Sistem Utama: BudgetControl Enterprise ERP",
+      focusLine: {
+        en: "Enterprise Web · Laravel / TypeScript · Applied ML",
+        id: "Sistem Web Enterprise · Laravel / TypeScript · ML Terapan",
       },
-      parallelLine: {
-        en: "Parallel Role: Course Instructor (Golang & C#), LepKom UG",
-        id: "Peran Paralel: Instruktur Kursus (Golang & C#), LepKom UG",
+      teachingLine: {
+        en: "Course Instructor (Golang & C#), LepKom UG",
+        id: "Instruktur Kursus (Golang & C#), LepKom UG",
       },
     },
   },
   about: {
     bio: {
-      en: "Informatics graduate from Universitas Gunadarma with hands-on focus on PHP/Laravel backend engineering, TypeScript/React interfaces, and applied machine learning. Experienced in shipping business-critical approval systems as well as teaching Golang and C# programming fundamentals to university lab students.",
-      id: "Lulusan S1 Informatika Universitas Gunadarma dengan fokus pada rekayasa backend PHP/Laravel, antarmuka TypeScript/React, serta machine learning terapan. Berpengalaman membangun sistem persetujuan bisnis sekaligus membimbing praktikum bahasa Golang dan C# bagi mahasiswa laboratorium.",
+      en: "Informatics graduate from Universitas Gunadarma (GPA 3.71) focused on PHP/Laravel backend engineering, TypeScript/React interfaces, and applied machine learning. Experienced in shipping business-critical approval workflows and teaching Golang and C# programming fundamentals to university laboratory cohorts.",
+      id: "Lulusan S1 Informatika Universitas Gunadarma (IPK 3,71) dengan fokus pada rekayasa backend PHP/Laravel, antarmuka TypeScript/React, serta machine learning terapan. Berpengalaman membangun sistem persetujuan bisnis dan membimbing praktikum bahasa Golang serta C# bagi mahasiswa laboratorium.",
     },
   },
   experiences: [
@@ -109,8 +111,8 @@ export const PROFILE = {
       },
       active: true,
       summary: {
-        en: "Developing and hardening the internal BudgetControl enterprise web system under the Maganghub Kemnaker program.",
-        id: "Mengembangkan dan memperkuat sistem web enterprise internal BudgetControl dalam program Maganghub Kemnaker.",
+        en: "Developing and hardening the internal BudgetControl enterprise web system under the Batch 2 Maganghub Kemnaker 2026 program.",
+        id: "Mengembangkan dan memperkuat sistem web enterprise internal BudgetControl dalam program Batch 2 Maganghub Kemnaker 2026.",
       },
       highlights: {
         en: [
@@ -126,28 +128,50 @@ export const PROFILE = {
     {
       id: "lepkom-ug",
       role: {
-        en: "Course Instructor (Laboratory)",
-        id: "Instruktur Kursus Laboratorium",
+        en: "Course Instructor & Laboratory Assistant",
+        id: "Instruktur Kursus & Asisten Laboratorium",
       },
       organization: "Lembaga Pengembangan Komputerisasi Universitas Gunadarma",
       location: "Jakarta Timur",
       period: {
-        en: "Mar 2025 - Present",
-        id: "Mar 2025 - Sekarang",
+        en: "Oct 2024 - Present",
+        id: "Okt 2024 - Sekarang",
       },
       active: true,
+      progression: [
+        {
+          role: {
+            en: "Course Instructor (Golang & C#)",
+            id: "Instruktur Kursus / Pengajar (Golang & C#)",
+          },
+          period: {
+            en: "Mar 2025 - Present",
+            id: "Mar 2025 - Sekarang",
+          },
+        },
+        {
+          role: {
+            en: "Laboratory Assistant",
+            id: "Asisten Laboratorium",
+          },
+          period: {
+            en: "Oct 2024 - Feb 2025",
+            id: "Okt 2024 - Feb 2025",
+          },
+        },
+      ],
       summary: {
-        en: "Delivering hands-on programming curricula in Golang and C# for university laboratory cohorts.",
-        id: "Menyampaikan modul praktik pemrograman bahasa Golang dan C# bagi peserta laboratorium universitas.",
+        en: "Progressed from Laboratory Assistant to Course Instructor, delivering hands-on programming curricula in Golang and C# for university laboratory cohorts.",
+        id: "Berkembang dari Asisten Laboratorium menjadi Instruktur Kursus, menyampaikan modul praktik pemrograman Golang dan C# bagi peserta laboratorium universitas.",
       },
       highlights: {
         en: [
           "Guided students from language fundamentals through functional project delivery",
-          "Evaluated practical lab exams and reviewed student code architecture",
+          "Evaluated practical lab exams, assisted troubleshooting sessions, and reviewed student code architecture",
         ],
         id: [
           "Membimbing mahasiswa dari dasar bahasa pemrograman hingga penyusunan proyek fungsional",
-          "Mengevaluasi ujian praktikum dan meninjau struktur kode peserta laboratorium",
+          "Mengevaluasi ujian praktikum, mendampingi sesi debugging, dan meninjau struktur kode peserta",
         ],
       },
     },
@@ -212,8 +236,8 @@ export const PROFILE = {
       institution: "Universitas Gunadarma, Kota Bekasi",
       period: "2022 - 2026",
       detail: {
-        en: "GPA 3.70 / 4.00. Thesis research on IndoBERT & Fuzzy AHP review prioritization (SentiRank).",
-        id: "IPK 3,70 / 4,00. Penelitian skripsi tentang pemeringkatan ulasan berbasis IndoBERT & Fuzzy AHP (SentiRank).",
+        en: "GPA 3.71 / 4.00. Thesis research on IndoBERT & Fuzzy AHP review prioritization (SentiRank).",
+        id: "IPK 3,71 / 4,00. Penelitian skripsi tentang pemeringkatan ulasan berbasis IndoBERT & Fuzzy AHP (SentiRank).",
       },
     },
     {

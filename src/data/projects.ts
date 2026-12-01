@@ -32,6 +32,7 @@ export interface InternalEnterpriseProject extends BaseProject {
   readonly visibility: "internal-enterprise";
   readonly badgeLabel: "Internal Enterprise";
   readonly organization: string;
+  readonly watermarkLabel: string;
   readonly confidentialityNotice: LocalizedText;
   readonly liveUrl?: never;
   readonly repoUrl?: never;
@@ -58,6 +59,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     visibility: "internal-enterprise",
     badgeLabel: "Internal Enterprise",
     organization: "PT Grahabuana Cikarang (Jababeka Group)",
+    watermarkLabel: "PT GRAHABUANA CIKARANG · INTERNAL",
     period: "2026 - Present",
     title: "BudgetControl ERP",
     subtitle: {
@@ -81,8 +83,8 @@ export const PROJECTS: readonly PortfolioProject[] = [
       ],
     },
     confidentialityNotice: {
-      en: "Confidential internal system of PT Grahabuana Cikarang. External demo and repository links are omitted under NDA. Displayed previews use simulated dummy data.",
-      id: "Sistem internal PT Grahabuana Cikarang. Tautan demo dan repositori ditiadakan demi kerahasiaan data korporat. Pratinjau yang ditampilkan menggunakan data simulasi dummy.",
+      en: "Internal preview under NDA · Simulated data",
+      id: "Pratinjau internal (NDA) · Data simulasi",
     },
     stack: ["PHP", "Laravel", "React", "TypeScript", "Tailwind CSS", "MySQL"],
     slides: [

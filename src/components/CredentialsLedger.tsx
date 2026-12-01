@@ -58,17 +58,22 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
           {copy.credentials.recordsHeading}
         </h3>
 
-        <div className="manga-panel grid grid-cols-1 divide-y-2 divide-[var(--ink-border)] md:grid-cols-3 md:divide-x-2 md:divide-y-0">
-          {COMPETENCY_RECORDS.map((rec) => (
-            <article key={rec.id} className="flex min-w-0 flex-col justify-between gap-4 p-6">
+        <div className="manga-panel grid grid-cols-1 divide-y-2 divide-[var(--ink-border)] md:grid-cols-2 md:divide-y-0">
+          {COMPETENCY_RECORDS.map((rec, idx) => (
+            <article
+              key={rec.id}
+              className={`flex min-w-0 flex-col justify-between gap-4 p-6 ${
+                idx % 2 === 1 ? "md:border-l-2 md:border-[var(--ink-border)]" : ""
+              } ${idx >= 2 ? "md:border-t-2 md:border-[var(--ink-border)]" : ""}`}
+            >
               <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-[var(--accent-vermilion)]">
                     <Award className="h-3.5 w-3.5" aria-hidden="true" />
                     {rec.badge}
                   </span>
                   <span className="font-mono text-xs font-bold tabular-nums text-[var(--ink-muted)]">
-                    {rec.period}
+                    {rec.period[lang]}
                   </span>
                 </div>
 

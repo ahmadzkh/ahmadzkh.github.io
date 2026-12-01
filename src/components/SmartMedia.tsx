@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
+import { CompanyWatermark } from "./CompanyWatermark";
 
 interface SmartMediaProps {
   src: string;
@@ -9,6 +10,7 @@ interface SmartMediaProps {
   aspectClass?: string;
   imgClassName?: string;
   loading?: "lazy" | "eager";
+  protectedWatermark?: string;
   errorTitle: string;
   errorHint: string;
 }
@@ -21,12 +23,15 @@ export function SmartMedia({
   aspectClass = "aspect-[16/10]",
   imgClassName = "object-cover",
   loading = "lazy",
+  protectedWatermark,
   errorTitle,
   errorHint,
 }: SmartMediaProps) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+
+  const isProtected = Boolean(protectedWatermark);
 
   const handleRetry = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
@@ -37,7 +42,11 @@ export function SmartMedia({
 
   return (
     <div
-      className={`relative w-full overflow-hidden bg-[var(--surface-subtle)] ${aspectClass}`}
+      onContextMenu={isProtected ? (e) => e.preventDefault() : undefined}
+      onDragStart={isProtected ? (e) => e.preventDefault() : undefined}
+      className={`relative w-full overflow-hidden bg-[var(--surface-subtle)] ${aspectClass} ${
+        isProtected ? "protected-media select-none" : ""
+      }`}
     >
       {!loaded && !failed && (
         <div
@@ -65,20 +74,24 @@ export function SmartMedia({
           </button>
         </div>
       ) : (
-        <img
-          key={`${src}-${attempt}`}
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          loading={loading}
-          decoding="async"
-          onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
-          className={`h-full w-full transition-opacity duration-200 ${imgClassName} ${
-            loaded ? "opacity-100" : "opacity-0"
-          }`}
-        />
+        <>
+          <img
+            key={`${src}-${attempt}`}
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            loading={loading}
+            decoding="async"
+            draggable={!isProtected}
+            onLoad={() => setLoaded(true)}
+            onError={() => setFailed(true)}
+            className={`h-full w-full transition-opacity duration-300 ${imgClassName} ${
+              loaded ? "opacity-100" : "opacity-0"
+            } ${isProtected ? "pointer-events-none select-none" : ""}`}
+          />
+          {protectedWatermark && <CompanyWatermark label={protectedWatermark} />}
+        </>
       )}
     </div>
   );

@@ -81,18 +81,18 @@ export function HeroSpread({ lang, copy }: HeroSpreadProps) {
           <dl className="space-y-3 border-t-2 border-[var(--ink-border)] pt-4 text-sm">
             <div>
               <dt className="font-mono text-[13px] font-bold text-[var(--ink-muted)]">
-                {copy.hero.currentSystemLabel}
+                {copy.hero.coreFocusLabel}
               </dt>
               <dd className="mt-0.5 font-bold text-[var(--ink-primary)]">
-                {PROFILE.hero.activePanel.projectLine[lang]}
+                {PROFILE.hero.activePanel.focusLine[lang]}
               </dd>
             </div>
             <div>
               <dt className="font-mono text-[13px] font-bold text-[var(--ink-muted)]">
-                {copy.hero.parallelLabel}
+                {copy.hero.teachingLabel}
               </dt>
               <dd className="mt-0.5 font-semibold text-[var(--ink-primary)]">
-                {PROFILE.hero.activePanel.parallelLine[lang]}
+                {PROFILE.hero.activePanel.teachingLine[lang]}
               </dd>
             </div>
             <div className="border-t border-[var(--ink-hairline)] pt-3 font-mono text-[13px] tabular-nums text-[var(--ink-muted)]">

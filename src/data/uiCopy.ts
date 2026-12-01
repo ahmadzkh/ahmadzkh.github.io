@@ -3,6 +3,10 @@ import type { Lang } from "./types";
 export const UI_COPY = {
   en: {
     skipToContent: "Skip to main content",
+    preloader: {
+      label: "Loading portfolio",
+      caption: "Preparing Case Studies",
+    },
     nav: {
       projects: "Case Studies",
       experience: "Experience",
@@ -20,8 +24,8 @@ export const UI_COPY = {
       supportShort:
         "Software Developer Intern at PT Grahabuana Cikarang (Jababeka Group) and LepKom UG Instructor. Building Laravel/TypeScript enterprise systems and applied ML tools.",
       activeLabel: "Active assignment",
-      currentSystemLabel: "Current system",
-      parallelLabel: "Parallel teaching",
+      coreFocusLabel: "Technical focus",
+      teachingLabel: "Academic role",
     },
     projects: {
       heading: "Selected Engineering Work",
@@ -34,7 +38,8 @@ export const UI_COPY = {
       openGallery: "Inspect Screens",
       liveApp: "Live App",
       sourceCode: "GitHub",
-      ndaTooltipLabel: "Why is there no live demo link?",
+      ndaTooltipLabel: "Internal project access policy",
+      protectedNoticeShort: "Internal preview · Protected under NDA",
       slidesCount: (n: number) => (n === 1 ? "1 screen" : `${n} screens`),
       emptyMessage: "No projects match this filter.",
       resetFilter: "Show all projects",
@@ -47,7 +52,9 @@ export const UI_COPY = {
       next: "Next screen",
       zoomIn: "Zoom in (1.75x)",
       zoomOut: "Reset zoom (1x)",
-      simulatedTag: "SIMULATED DUMMY DATA",
+      protectedTag: "NDA PROTECTED",
+      protectedSaveBlocked: "Image download is disabled for internal previews.",
+      windowBlurShield: "Protected preview veiled while window is inactive.",
       shortcuts: "Keys: Left / Right navigate, Esc close",
       pageLabel: (cur: number, total: number) =>
         `PAGE ${String(cur).padStart(2, "0")} / ${String(total).padStart(2, "0")}`,
@@ -88,6 +95,10 @@ export const UI_COPY = {
   },
   id: {
     skipToContent: "Lompat ke konten utama",
+    preloader: {
+      label: "Memuat portofolio",
+      caption: "Menyiapkan Studi Kasus",
+    },
     nav: {
       projects: "Studi Kasus",
       experience: "Pengalaman",
@@ -105,8 +116,8 @@ export const UI_COPY = {
       supportShort:
         "Software Developer Intern di PT Grahabuana Cikarang (Jababeka Group) dan Instruktur LepKom UG. Merancang sistem enterprise Laravel/TypeScript dan instrumen ML terapan.",
       activeLabel: "Penugasan aktif",
-      currentSystemLabel: "Sistem utama",
-      parallelLabel: "Pengajaran paralel",
+      coreFocusLabel: "Fokus teknis",
+      teachingLabel: "Peran akademik",
     },
     projects: {
       heading: "Karya Rekayasa Pilihan",
@@ -119,7 +130,8 @@ export const UI_COPY = {
       openGallery: "Buka Galeri Layar",
       liveApp: "Aplikasi Live",
       sourceCode: "GitHub",
-      ndaTooltipLabel: "Mengapa tidak ada tautan live demo?",
+      ndaTooltipLabel: "Kebijakan akses proyek internal",
+      protectedNoticeShort: "Pratinjau internal · Dilindungi NDA",
       slidesCount: (n: number) => `${n} layar`,
       emptyMessage: "Tidak ada proyek pada kategori ini.",
       resetFilter: "Tampilkan semua proyek",
@@ -132,7 +144,9 @@ export const UI_COPY = {
       next: "Layar berikutnya",
       zoomIn: "Perbesar (1.75x)",
       zoomOut: "Reset zoom (1x)",
-      simulatedTag: "DATA DUMMY SIMULASI",
+      protectedTag: "TERLINDUNGI NDA",
+      protectedSaveBlocked: "Unduh gambar dinonaktifkan untuk pratinjau internal.",
+      windowBlurShield: "Pratinjau internal disamarkan saat jendela tidak aktif.",
       shortcuts: "Pintasan: Panah Kiri/Kanan navigasi, Esc tutup",
       pageLabel: (cur: number, total: number) =>
         `HAL ${String(cur).padStart(2, "0")} / ${String(total).padStart(2, "0")}`,

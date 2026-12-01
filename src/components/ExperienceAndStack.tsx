@@ -54,6 +54,24 @@ export function ExperienceAndStack({ lang, copy }: ExperienceAndStackProps) {
                     {exp.organization} · {exp.location}
                   </p>
 
+                  {exp.progression && (
+                    <div className="flex flex-col gap-1.5 border-y border-[var(--ink-hairline)] bg-[var(--surface-subtle)]/70 px-3.5 py-2.5 text-xs">
+                      {exp.progression.map((stage) => (
+                        <div
+                          key={stage.role.en}
+                          className="flex flex-wrap items-baseline justify-between gap-2"
+                        >
+                          <span className="font-bold text-[var(--ink-primary)]">
+                            {stage.role[lang]}
+                          </span>
+                          <span className="font-mono font-semibold tabular-nums text-[var(--ink-muted)]">
+                            {stage.period[lang]}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
                   <p className="text-base leading-relaxed text-[var(--ink-primary)]">
                     {exp.summary[lang]}
                   </p>

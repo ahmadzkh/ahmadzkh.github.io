@@ -16,7 +16,7 @@ export interface CompetencyRecord {
   readonly badge: string;
   readonly title: LocalizedText;
   readonly issuer: string;
-  readonly period: string;
+  readonly period: LocalizedText;
   readonly detail: LocalizedText;
 }
 
@@ -29,22 +29,41 @@ export interface CourseLedgerItem {
 }
 
 /**
- * High-signal credentials, national competency certifications, and honors.
- * Extensible: append upcoming BNSP certifications at the top of this array.
+ * High-signal national competency certifications, intensive bootcamps, and honors.
  */
 export const COMPETENCY_RECORDS: readonly CompetencyRecord[] = [
   {
+    id: "bnsp-ai-ads-2026",
+    badge: "BNSP NATIONAL · AI",
+    title: {
+      en: "Artificial Intelligence: Occupation of Associate Data Scientist",
+      id: "Artificial Intelligence: Okupasi Ilmuwan Data Madya (Associate Data Scientist)",
+    },
+    issuer: "Badan Nasional Sertifikasi Profesi (BNSP) · Jakarta",
+    period: {
+      en: "15 Jul 2026 - Jul 2029 (Valid 3 Years)",
+      id: "15 Jul 2026 - Jul 2029 (Berlaku 3 Tahun)",
+    },
+    detail: {
+      en: "National professional competency certification issued in Jakarta verifying end-to-end capability in data collection, exploratory analysis, feature engineering, predictive machine learning modeling, rigorous model evaluation, and applied AI delivery.",
+      id: "Sertifikasi kompetensi profesi nasional terbit di Jakarta yang memverifikasi kecakapan menyeluruh dalam pengumpulan dan penyiapan data, analisis eksploratif, rekayasa fitur, pemodelan machine learning prediktif, evaluasi model, serta penerapan AI terapan.",
+    },
+  },
+  {
     id: "bnsp-rpl-2021",
-    badge: "BNSP NATIONAL",
+    badge: "BNSP NATIONAL · SE",
     title: {
       en: "KKNI Level II Competency Certificate in Software Engineering",
       id: "Sertifikat Kompetensi KKNI Level II Rekayasa Perangkat Lunak",
     },
     issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
-    period: "Dec 2021 - Dec 2024",
+    period: {
+      en: "Dec 2021 - Dec 2024",
+      id: "Des 2021 - Des 2024",
+    },
     detail: {
-      en: "National vocational competency accreditation covering structured software analysis, web implementation, and database administration. Ready to list upcoming BNSP renewal credential.",
-      id: "Akreditasi kompetensi nasional mencakup analisis perangkat lunak terstruktur, implementasi web, dan administrasi basis data. Siap diperbarui dengan sertifikasi BNSP terbaru.",
+      en: "National vocational competency accreditation covering structured software analysis, object-oriented web implementation, and relational database administration.",
+      id: "Akreditasi kompetensi nasional mencakup analisis perangkat lunak terstruktur, implementasi aplikasi web berorientasi objek, dan administrasi basis data relasional.",
     },
   },
   {
@@ -55,7 +74,10 @@ export const COMPETENCY_RECORDS: readonly CompetencyRecord[] = [
       id: "Coding Camp 2025 powered by DBS Foundation",
     },
     issuer: "Dicoding Indonesia x DBS Foundation",
-    period: "Feb 2025 - Jun 2025",
+    period: {
+      en: "Feb 2025 - Jun 2025",
+      id: "Feb 2025 - Jun 2025",
+    },
     detail: {
       en: "Intensive Information Technology & Machine Learning cohort covering data processing, supervised modeling, and production capstone engineering.",
       id: "Pelatihan intensif Teknologi Informasi dan Machine Learning mencakup pemrosesan data, pemodelan terawasi, dan rekayasa proyek capstone.",
@@ -69,7 +91,10 @@ export const COMPETENCY_RECORDS: readonly CompetencyRecord[] = [
       id: "Juara 1 Lomba Digital Siswa Piala Bergilir Walikota Bekasi",
     },
     issuer: "Pemerintah Kota Bekasi",
-    period: "2021",
+    period: {
+      en: "2021",
+      id: "2021",
+    },
     detail: {
       en: "First place award in the Software Engineering division for functional full-stack web application delivery.",
       id: "Penghargaan Juara 1 bidang Rekayasa Perangkat Lunak atas pengembangan aplikasi web fungsional menyeluruh.",

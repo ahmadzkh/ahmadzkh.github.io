@@ -73,3 +73,19 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Temuan `console.error`, *horizontal overflow*, atau elemen tak dapat difokus keyboard menggagalkan rilis.
     - *Green*: Seluruh kontrol interaktif, 4-State Torture Test, dan 4 blok Delivery Gate berstatus `PASS`.
   - **Commit Target**: `chore(qa): finalize accessibility polish and runtime verification checks (T-09)`
+
+- [x] **T-10: Pembaruan Profil (IPK 3.71, Batch 2 Maganghub 2026, Progresi LepKom), Sertifikasi BNSP AI 2026, & Watermark Proteksi Internal**
+  - **Persona**: `Frontend Developer` & `Security Hardening Engineer`
+  - **Scope**: Memperbarui `profile.ts`, `credentials.ts`, `projects.ts`, `uiCopy.ts`, `HeroSpread.tsx`, `ExperienceAndStack.tsx`, `CredentialsLedger.tsx`, `SmartMedia.tsx`, `ProjectShowcase.tsx`, dan `InteractiveLightbox.tsx` (hapus `Sistem Utama` -> `Core Focus`, hapus redundansi label paralel, progresi Aslab Okt 2024 -> Instruktur Mar 2025, BNSP Associate Data Scientist Jul 2026, label singkat NDA + diagonal watermark perusahaan + proteksi anti-klik-kanan/drag/save).
+  - **Agentic-TDD**:
+    - *Red*: Banner teks NDA panjang masih tampil, IPK masih 3.70, dan gambar internal belum ber-watermark serta masih dapat diklik kanan.
+    - *Green*: Watermark diagonal perusahaan melapisi media internal dengan proteksi contextmenu/drag/save aktif, BNSP AI Jul 2026 tampil teratas, dan seluruh teks bebas redundansi.
+  - **Commit Target**: `feat(content): update profile, add BNSP AI 2026 cert, and harden internal preview watermark (T-10)`
+
+- [ ] **T-11: Preloader `<sakuga-progress>` & Peningkatan Koreografi Animasi Editorial**
+  - **Persona**: `Frontend Design Engineer`
+  - **Scope**: Mengintegrasikan `src/lib/sakuga/progress.js`, membuat `SakugaPreloader.tsx` pada setiap refresh halaman, membuat hook `useReveal.ts`, menyempurnakan animasi slide-in mobile drawer (`Navbar.tsx`), entrance bertahap Hero & seksi, serta transisi Lightbox yang lebih terasa.
+  - **Agentic-TDD**:
+    - *Red*: Halaman langsung tampil tanpa preloader Sakuga Progress dan mobile drawer terbuka seketika tanpa animasi slide.
+    - *Green*: Preloader `<sakuga-progress>` berjalan hingga 100% lalu terangkat mulus, mobile drawer meluncur halus dengan stagger link, dan seluruh pengujian runtime `0 console errors`.
+  - **Commit Target**: `feat(motion): add sakuga-progress preloader and elevate editorial motion choreography (T-11)`
