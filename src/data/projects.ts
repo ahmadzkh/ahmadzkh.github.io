@@ -185,7 +185,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     slides: [
       {
         id: "sentirank-main",
-        src: "/images/projects/sentirank.webp",
+        src: "/images/projects/sentirank.webp?v=2",
         width: 1008,
         height: 640,
         alt: {
@@ -228,13 +228,13 @@ export const PROJECTS: readonly PortfolioProject[] = [
         "Pemisahan peran yang jelas antara cek tagihan pelanggan dan verifikasi operator",
       ],
     },
-    stack: ["Next.js", "TypeScript", "React", "Tailwind CSS", "REST API"],
+    stack: ["Next.js", "TypeScript", "PHP", "Laravel", "Tailwind CSS", "MySQL"],
     liveUrl: "https://pytrcity-frontend.vercel.app",
-    repoUrl: "https://github.com/ahmadzkh/pytrcity",
+    repoUrl: "https://github.com/ahmadzkh/Pytricity-2.0",
     slides: [
       {
         id: "pytricity-main",
-        src: "/images/projects/pytricity.webp",
+        src: "/images/projects/pytricity.webp?v=2",
         width: 1008,
         height: 640,
         alt: {
@@ -282,7 +282,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     slides: [
       {
         id: "hris-main",
-        src: "/images/projects/hris-lepkom.webp",
+        src: "/images/projects/hris-lepkom.webp?v=2",
         width: 1008,
         height: 640,
         alt: {
@@ -329,7 +329,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     slides: [
       {
         id: "mandiri-main",
-        src: "/images/projects/mandiri-alumunium.webp",
+        src: "/images/projects/mandiri-alumunium.webp?v=2",
         width: 1008,
         height: 640,
         alt: {

@@ -97,3 +97,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Screenshot `Pytricity` masih memakai versi PHP lama dan resolusi `SentiRank`/`Mandiri Alumunium` masih `640x360`.
     - *Green*: Seluruh 4 proyek publik aktif merender tampilan produksi terbaru (`1008x640` `.webp`), `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `perf(assets): refresh public project showcase captures from live deployments (T-12)`
+
+- [x] **T-13: Pembaruan Repositori Aktif `Pytricity-2.0` & Cache-Busting Thumbnail Live**
+  - **Persona**: `Frontend Developer`
+  - **Scope**: Mengarahkan `repoUrl` proyek `Pytricity` di `src/data/projects.ts` ke `https://github.com/ahmadzkh/Pytricity-2.0`, memperbarui daftar stack, serta menambahkan cache-busting query `?v=2` pada 4 thumbnail `.webp` terbaru agar browser langsung memuat tampilan live Vercel terbaru.
+  - **Agentic-TDD**:
+    - *Red*: Tautan GitHub `Pytricity` masih menunjuk ke `/pytrcity` dan cache browser masih menyajikan gambar lama.
+    - *Green*: Tautan GitHub menunjuk ke `https://github.com/ahmadzkh/Pytricity-2.0`, `pytricity.webp?v=2` merender tampilan Vercel terbaru, dan `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `fix(projects): point Pytricity repo to Pytricity-2.0 and cache-bust live thumbnails (T-13)`
