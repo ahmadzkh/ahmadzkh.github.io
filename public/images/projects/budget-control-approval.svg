@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="BudgetControl Simulated Multi-Tier Approval Workflow Preview">
+  <rect width="1280" height="800" fill="#FAF9F5"/>
+  <rect x="24" y="24" width="1232" height="752" fill="#FFFFFF" stroke="#111114" stroke-width="3"/>
+  <rect x="24" y="24" width="1232" height="58" fill="#111114"/>
+  <text x="48" y="60" fill="#FAF9F5" font-family="monospace" font-size="18" font-weight="700">BUDGETCONTROL ERP / MULTI-TIER APPROVAL MATRIX</text>
+  <rect x="850" y="38" width="382" height="30" rx="4" fill="#DC2626"/>
+  <text x="1041" y="58" fill="#FFFFFF" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">SIMULATED DUMMY DATA (NDA PROTECTED)</text>
+  <rect x="64" y="130" width="340" height="220" fill="#FAF9F5" stroke="#111114" stroke-width="2.5"/>
+  <text x="88" y="168" fill="#4A4A54" font-family="monospace" font-size="12" font-weight="700">STAGE 01 / DEPARTMENT HEAD</text>
+  <text x="88" y="204" fill="#111114" font-family="sans-serif" font-size="18" font-weight="800">Technical Scope Verified</text>
+  <text x="88" y="236" fill="#4A4A54" font-family="sans-serif" font-size="13">Dummy Approver: Unit Manager A</text>
+  <rect x="88" y="280" width="124" height="34" fill="#111114"/>
+  <text x="150" y="302" fill="#FFFFFF" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">APPROVED</text>
+  <line x1="404" y1="240" x2="470" y2="240" stroke="#111114" stroke-width="3"/>
+  <rect x="470" y="130" width="340" height="220" fill="#FAF9F5" stroke="#111114" stroke-width="2.5"/>
+  <text x="494" y="168" fill="#4A4A54" font-family="monospace" font-size="12" font-weight="700">STAGE 02 / BUDGET CONTROLLER</text>
+  <text x="494" y="204" fill="#111114" font-family="sans-serif" font-size="18" font-weight="800">Ceiling &amp; COA Audit</text>
+  <text x="494" y="236" fill="#4A4A54" font-family="sans-serif" font-size="13">Dummy Approver: Finance Control</text>
+  <rect x="494" y="280" width="124" height="34" fill="#111114"/>
+  <text x="556" y="302" fill="#FFFFFF" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">APPROVED</text>
+  <line x1="810" y1="240" x2="876" y2="240" stroke="#DC2626" stroke-width="3" stroke-dasharray="8 6"/>
+  <rect x="876" y="130" width="340" height="220" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="900" y="168" fill="#DC2626" font-family="monospace" font-size="12" font-weight="700">STAGE 03 / EXECUTIVE SIGN-OFF</text>
+  <text x="900" y="204" fill="#111114" font-family="sans-serif" font-size="18" font-weight="800">Pending Final Authorization</text>
+  <text x="900" y="236" fill="#4A4A54" font-family="sans-serif" font-size="13">Threshold &gt; IDR 100M triggers Tier 3</text>
+  <rect x="900" y="280" width="160" height="34" fill="#DC2626"/>
+  <text x="980" y="302" fill="#FFFFFF" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">IN REVIEW</text>
+  <rect x="64" y="396" width="1152" height="314" fill="#FFFFFF" stroke="#111114" stroke-width="2"/>
+  <text x="92" y="438" fill="#111114" font-family="monospace" font-size="14" font-weight="800">STATE TRANSITION INVARIANTS (ARCHITECTURE SUMMARY)</text>
+  <text x="92" y="482" fill="#111114" font-family="sans-serif" font-size="15">1. Every approval step records immutable actor role, timestamp, and balance snapshot.</text>
+  <text x="92" y="520" fill="#111114" font-family="sans-serif" font-size="15">2. Rejected requisitions release reserved budget headroom atomically inside DB transactions.</text>
+  <text x="92" y="558" fill="#111114" font-family="sans-serif" font-size="15">3. Role-based permissions prevent submitters from self-approving downstream stages.</text>
+  <text x="92" y="676" fill="#4A4A54" font-family="monospace" font-size="12">PLACEHOLDER BLUEPRINT: All names, amounts, and queue statuses shown above are synthetic dummy values.</text>
+</svg>

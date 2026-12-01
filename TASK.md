@@ -26,7 +26,7 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Green*: `tsc -b` lolos tanpa `any`, 6 custom elements terdaftar di `customElements`, dan variabel `--sk-*` sinkron dengan tema Light/Dark.
   - **Commit Target**: `feat(ui): integrate local sakuga-vfx custom elements and sumi-ink theme tokens (T-03)`
 
-- [ ] **T-04: Optimasi Aset `.webp` & Pembersihan Gambar Pensiun/Yatim**
+- [x] **T-04: Optimasi Aset `.webp` & Pembersihan Gambar Pensiun/Yatim**
   - **Persona**: `Performance Benchmarker`
   - **Scope**: Mengonversi aset aktif (5 proyek publik, 4 sertifikat utama, 1 foto profil) ke `.webp` *lowercase-kebab-case*, menyediakan 4 SVG pratinjau simulasi `BudgetControl` berlabel `[SIMULATED DUMMY DATA]`, dan menghapus berkas yatim, proyek lama, serta gambar Progate dasar.
   - **Agentic-TDD**:

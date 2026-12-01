@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="BudgetControl Simulated Audit Trail and Variance Ledger Preview">
+  <rect width="1280" height="800" fill="#FAF9F5"/>
+  <rect x="24" y="24" width="1232" height="752" fill="#FFFFFF" stroke="#111114" stroke-width="3"/>
+  <rect x="24" y="24" width="1232" height="58" fill="#111114"/>
+  <text x="48" y="60" fill="#FAF9F5" font-family="monospace" font-size="18" font-weight="700">BUDGETCONTROL ERP / VARIANCE REPORT &amp; AUDIT TRAIL</text>
+  <rect x="850" y="38" width="382" height="30" rx="4" fill="#DC2626"/>
+  <text x="1041" y="58" fill="#FFFFFF" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">SIMULATED DUMMY DATA (NDA PROTECTED)</text>
+  <rect x="64" y="118" width="1152" height="250" fill="#FAF9F5" stroke="#111114" stroke-width="2"/>
+  <text x="92" y="156" fill="#111114" font-family="monospace" font-size="14" font-weight="800">QUARTERLY PLANNED VS REALIZED (DUMMY SERIES)</text>
+  <rect x="120" y="210" width="90" height="120" fill="#111114"/>
+  <rect x="220" y="240" width="90" height="90" fill="#DC2626"/>
+  <text x="215" y="354" fill="#111114" font-family="monospace" font-size="13" text-anchor="middle">Q1</text>
+  <rect x="390" y="195" width="90" height="135" fill="#111114"/>
+  <rect x="490" y="218" width="90" height="112" fill="#DC2626"/>
+  <text x="485" y="354" fill="#111114" font-family="monospace" font-size="13" text-anchor="middle">Q2</text>
+  <rect x="660" y="185" width="90" height="145" fill="#111114"/>
+  <rect x="760" y="226" width="90" height="104" fill="#DC2626"/>
+  <text x="755" y="354" fill="#111114" font-family="monospace" font-size="13" text-anchor="middle">Q3</text>
+  <rect x="930" y="200" width="90" height="130" fill="#111114"/>
+  <rect x="1030" y="255" width="90" height="75" fill="#DC2626"/>
+  <text x="1025" y="354" fill="#111114" font-family="monospace" font-size="13" text-anchor="middle">Q4 (EST)</text>
+  <rect x="64" y="394" width="1152" height="320" fill="#FFFFFF" stroke="#111114" stroke-width="2"/>
+  <rect x="64" y="394" width="1152" height="42" fill="#F1EFE8" stroke="#111114" stroke-width="2"/>
+  <text x="88" y="421" fill="#111114" font-family="monospace" font-size="13" font-weight="700">TIMESTAMP (UTC+7)</text>
+  <text x="340" y="421" fill="#111114" font-family="monospace" font-size="13" font-weight="700">EVENT</text>
+  <text x="640" y="421" fill="#111114" font-family="monospace" font-size="13" font-weight="700">DELTA IMPACT</text>
+  <text x="930" y="421" fill="#111114" font-family="monospace" font-size="13" font-weight="700">ACTOR ROLE</text>
+  <text x="88" y="476" fill="#111114" font-family="monospace" font-size="13">2026-11-18 09:14:22</text>
+  <text x="340" y="476" fill="#111114" font-family="sans-serif" font-size="14" font-weight="600">REQUISITION_APPROVED (#0412)</text>
+  <text x="640" y="476" fill="#DC2626" font-family="monospace" font-size="13">-IDR 185,000,000</text>
+  <text x="930" y="476" fill="#111114" font-family="monospace" font-size="13">FINANCE_CTRL</text>
+  <line x1="64" y1="500" x2="1216" y2="500" stroke="#111114" stroke-opacity="0.16"/>
+  <text x="88" y="540" fill="#111114" font-family="monospace" font-size="13">2026-11-18 08:42:05</text>
+  <text x="340" y="540" fill="#111114" font-family="sans-serif" font-size="14" font-weight="600">BUDGET_REALLOCATION_LOGGED</text>
+  <text x="640" y="540" fill="#111114" font-family="monospace" font-size="13">+IDR 75,000,000</text>
+  <text x="930" y="540" fill="#111114" font-family="monospace" font-size="13">DEPT_HEAD</text>
+  <line x1="64" y1="564" x2="1216" y2="564" stroke="#111114" stroke-opacity="0.16"/>
+  <text x="88" y="604" fill="#111114" font-family="monospace" font-size="13">2026-11-17 16:05:19</text>
+  <text x="340" y="604" fill="#111114" font-family="sans-serif" font-size="14" font-weight="600">VARIANCE_EXPORT_PDF</text>
+  <text x="640" y="604" fill="#4A4A54" font-family="monospace" font-size="13">READ_ONLY</text>
+  <text x="930" y="604" fill="#111114" font-family="monospace" font-size="13">MANAGEMENT</text>
+  <text x="88" y="688" fill="#4A4A54" font-family="monospace" font-size="12">PLACEHOLDER BLUEPRINT: Synthetic audit entries illustrating append-only ledger structure.</text>
+</svg>
