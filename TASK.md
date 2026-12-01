@@ -145,3 +145,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Berkas `.jpeg` melanggar standar aset `.webp`-only dan foto profil lama masih tampil.
     - *Green*: Hanya `profile-zaky.webp` tersisa di `public/images/`, `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `perf(assets): update profile photo to new graduation portrait WebP (T-18)`
+
+- [x] **T-19: Penataan Ulang Panel Profil Hero Menjadi 2 Baris Desktop dengan Portrait Lebih Besar**
+  - **Persona**: `Frontend Design Engineer`
+  - **Scope**: Mengubah layout blok foto & peran aktif di `src/components/HeroSpread.tsx` menjadi 2 baris pada desktop (`lg:flex-col lg:items-start`) dan memperbesar bingkai foto dari `80x80` (`h-20 w-20`) menjadi `144x144` (`lg:h-36 lg:w-36`) dengan `object-top`.
+  - **Agentic-TDD**:
+    - *Red*: Foto `80x80` terlalu kecil dan teks peran terjepit di samping foto.
+    - *Green*: Foto tampil `144x144` pada baris pertama dan detail peran tampil lega pada baris kedua di desktop; `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `style(hero): stack desktop dossier portrait into two rows with larger frame (T-19)`

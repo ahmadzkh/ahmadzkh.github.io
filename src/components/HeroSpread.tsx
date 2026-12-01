@@ -70,8 +70,8 @@ export function HeroSpread({ lang, copy, ready }: HeroSpreadProps) {
           style={{ transitionDelay: "330ms" }}
           className="hero-stagger manga-halftone flex min-w-0 flex-col justify-between gap-6 border-t-2 border-[var(--ink-border)] bg-[var(--surface-subtle)] p-6 lg:col-span-4 lg:border-t-0 lg:border-l-2"
         >
-          <div className="flex items-center gap-4">
-            <div className="h-20 w-20 shrink-0 overflow-hidden border-2 border-[var(--ink-border)] bg-[var(--surface-panel)] shadow-[3px_3px_0_var(--ink-shadow)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-start">
+            <div className="h-28 w-28 shrink-0 overflow-hidden border-2 border-[var(--ink-border)] bg-white shadow-[4px_4px_0_var(--ink-shadow)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] lg:h-36 lg:w-36">
               <img
                 src={PROFILE.photo.src}
                 alt={PROFILE.photo.alt}
@@ -80,14 +80,14 @@ export function HeroSpread({ lang, copy, ready }: HeroSpreadProps) {
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 w-full">
               <p className="font-mono text-[13px] font-bold text-[var(--accent-vermilion)]">
                 {copy.hero.activeLabel}
               </p>
-              <p className="mt-0.5 text-base font-extrabold leading-snug text-[var(--ink-primary)]">
+              <p className="mt-0.5 text-base font-extrabold leading-snug text-[var(--ink-primary)] lg:text-lg">
                 {PROFILE.hero.activePanel.role}
               </p>
               <p className="text-sm font-medium text-[var(--ink-muted)]">
