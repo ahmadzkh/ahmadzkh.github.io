@@ -1,0 +1,75 @@
+# TASK.md: Portfolio Redesign Execution Tracker (`ahmadzkh.github.io`)
+
+Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execute sequentially; one atomic commit per completed task.
+
+- [x] **T-01: Inisialisasi Dokumentasi SSoT (`DESIGN.md`, `AGENTS.md`, `CLAUDE.md`, `TASK.md`, & `docs/`)**
+  - **Persona**: `Design System Architect` / `Technical Writer`
+  - **Scope**: Membuat `DESIGN.md`, `AGENTS.md`, `CLAUDE.md`, `TASK.md`, dan struktur `docs/` Blueprint v2.0 dengan frontmatter valid dan `code_paths` terverifikasi.
+  - **Agentic-TDD**:
+    - *Red*: Validator `check-docs.mjs` gagal sebelum struktur `docs/` dan `AGENTS.md` terbentuk.
+    - *Green*: Validator `check-docs.mjs` mengembalikan `exit code 0` (`0 errors, 0 warnings`).
+  - **Commit Target**: `docs(ssot): initialize DESIGN.md, AGENTS.md, TASK.md, and blueprint v2 docs (T-01)`
+
+- [ ] **T-02: Migrasi Tailwind CSS v4, Pembersihan Dead Code, & Hardening Pipeline Deploy**
+  - **Persona**: `DevOps Automator` & `Frontend Developer`
+  - **Scope**: Memasang `tailwindcss` + `@tailwindcss/vite`, menghapus `gsap`, `@gsap/react`, `motion`, menghapus 21 berkas `src/components/reactbits/*` serta duplikat PDF `.hermes/`, memperbarui `vite.config.ts` (`base: '/'`), `index.html`, membuat `public/.nojekyll`, dan memperketat `.github/workflows/deploy.yml` (`npm ci` + `npm run lint`).
+  - **Agentic-TDD**:
+    - *Red*: Build gagal bila impor `reactbits/` belum dibersihkan atau konfigurasi Tailwind v4 belum terpasang.
+    - *Green*: `npm run lint` dan `npm run build` mengembalikan `exit code 0`, serta `dist/.nojekyll` terbentuk otomatis.
+  - **Commit Target**: `build(core): setup tailwind v4, purge unused reactbits/gsap, and harden deploy workflow (T-02)`
+
+- [ ] **T-03: Integrasi Lokal 6 Web Components Sakuga VFX & Sistem Token Sumi-Ink**
+  - **Persona**: `Frontend Design Engineer`
+  - **Scope**: Menambahkan modul lokal `src/lib/sakuga/` (`button`, `tabs`, `toggle`, `toast`, `tooltip`, `progress`), deklarasi tipe `src/types/sakuga.d.ts`, dan sistem token Light/Dark + `--sk-*` serta utilitas *halftone* & `prefers-reduced-motion` di `src/index.css`.
+  - **Agentic-TDD**:
+    - *Red*: Tag `<sakuga-button>` memicu error tipe pada `tsc -b` sebelum `sakuga.d.ts` tersedia.
+    - *Green*: `tsc -b` lolos tanpa `any`, 6 custom elements terdaftar di `customElements`, dan variabel `--sk-*` sinkron dengan tema Light/Dark.
+  - **Commit Target**: `feat(ui): integrate local sakuga-vfx custom elements and sumi-ink theme tokens (T-03)`
+
+- [ ] **T-04: Optimasi Aset `.webp` & Pembersihan Gambar Pensiun/Yatim**
+  - **Persona**: `Performance Benchmarker`
+  - **Scope**: Mengonversi aset aktif (5 proyek publik, 4 sertifikat utama, 1 foto profil) ke `.webp` *lowercase-kebab-case*, menyediakan 4 SVG pratinjau simulasi `BudgetControl` berlabel `[SIMULATED DUMMY DATA]`, dan menghapus berkas yatim, proyek lama, serta gambar Progate dasar.
+  - **Agentic-TDD**:
+    - *Red*: Total aset `public/images/` > 8 MB dengan ekstensi `.PNG` kapital.
+    - *Green*: Total aset `public/images/` < 1 MB, nol berkas yatim, seluruh gambar aktif berformat `.webp` / `.svg`.
+  - **Commit Target**: `perf(assets): convert active media to webp and remove retired/orphan images (T-04)`
+
+- [ ] **T-05: Implementasi Kontrak Data Ketat (`projects.ts`, `profile.ts`, `credentials.ts`)**
+  - **Persona**: `TypeScript Domain Architect`
+  - **Scope**: Membangun `src/data/projects.ts` (*discriminated union* `InternalEnterpriseProject` vs `PublicProject`), `src/data/profile.ts` (PT GBC `Okt 2026 - Sekarang`, LepKom UG aktif, surel `ahmadzakyhnm@gmail.com`, matriks stack), dan `src/data/credentials.ts` (BNSP + slot BNSP terbaru, DBS 2025, Dicoding, Hackathon/Lomba, serta *Text Ledger* Progate 2020) dwibahasa EN/ID tanpa *em-dash*.
+  - **Agentic-TDD**:
+    - *Red*: Kompilator menolak properti `liveUrl`/`repoUrl` pada tipe `internal-enterprise`; pencarian karakter *em-dash* gagal jika tersisa.
+    - *Green*: `tsc -b` lolos 100%, nol karakter *em-dash* di seluruh `src/data/`.
+  - **Commit Target**: `feat(data): add strict bilingual data contracts for projects, profile, and credentials (T-05)`
+
+- [ ] **T-06: Implementasi Shell Navigasi Responsif, Mobile Drawer, & Hero Manga Spread**
+  - **Persona**: `Frontend Developer`
+  - **Scope**: Membangun `Navbar.tsx` (navigasi desktop 1 baris, mobile drawer sheet `< 768px`, `<sakuga-toggle>` EN/ID & Light/Dark), sticky mobile CTA bar, dan `HeroSpread.tsx`.
+  - **Agentic-TDD**:
+    - *Red*: Pada `390x844` navigasi mobile sebelumnya tersembunyi tanpa tombol pembuka menu.
+    - *Green*: Seluruh link navigasi berfungsi pada `1440x900` dan `390x844` tanpa *horizontal overflow* dan dapat diakses via keyboard.
+  - **Commit Target**: `feat(layout): build editorial navbar, mobile drawer, and manga hero spread (T-06)`
+
+- [ ] **T-07: Implementasi Project Showcase & Interactive Screenshot Lightbox**
+  - **Persona**: `Frontend Design Engineer`
+  - **Scope**: Membangun `SmartMedia.tsx` (anti-CLS + skeleton + error state jujur), `ProjectShowcase.tsx` (`<sakuga-tabs>` + `<sakuga-tooltip>`), dan `InteractiveLightbox.tsx` (multi-slide, navigasi keyboard, zoom, preload slide, dan banner kerahasiaan NDA untuk `BudgetControl`).
+  - **Agentic-TDD**:
+    - *Red*: Kartu `BudgetControl` gagal uji bila merender link keluar; Lightbox gagal bila mengabaikan tombol `Escape`/`ArrowLeft`/`ArrowRight`.
+    - *Green*: Pemisahan `Internal Enterprise` vs `Public` terverifikasi di DOM dan uji 4-state lolos penuh.
+  - **Commit Target**: `feat(projects): implement tiered project showcase and multi-slide interactive lightbox (T-07)`
+
+- [ ] **T-08: Implementasi Seksi Pengalaman, Matriks Stack, Kredensial Hibrida, & Kontak**
+  - **Persona**: `Frontend Developer`
+  - **Scope**: Membangun `ExperienceAndStack.tsx`, `CredentialsLedger.tsx` (pratinjau `.webp` sertifikat utama + buku besar teks Progate & BNSP), `ContactFooter.tsx` (`<sakuga-toast>` salin email `ahmadzakyhnm@gmail.com`), merakit `App.tsx`, dan memperbarui `code_paths` di `docs/`.
+  - **Agentic-TDD**:
+    - *Red*: Tautan lokasi mati `href="#"` atau teks bahasa Inggris bocor pada mode `ID`.
+    - *Green*: Seluruh halaman sinkron EN/ID, nol `href="#"`, toast salin surel berfungsi penuh.
+  - **Commit Target**: `feat(sections): complete experience timeline, hybrid credentials ledger, and contact toast (T-08)`
+
+- [ ] **T-09: Verifikasi Runtime End-to-End, Audit Aksesibilitas/Kontras, & Antislop Delivery Gate**
+  - **Persona**: `QA Verification Specialist`
+  - **Scope**: Menjalankan `npm run lint`, `npm run build`, `check-docs.mjs`, dan verifikasi live preview Desktop (`1440x900`) + Mobile (`390x844`) di kedua tema dan bahasa, lalu menyusun laporan `walkthrough.md` + 4-Block `Antislop Delivery Gate`.
+  - **Agentic-TDD**:
+    - *Red*: Temuan `console.error`, *horizontal overflow*, atau elemen tak dapat difokus keyboard menggagalkan rilis.
+    - *Green*: Seluruh kontrol interaktif, 4-State Torture Test, dan 4 blok Delivery Gate berstatus `PASS`.
+  - **Commit Target**: `chore(qa): finalize accessibility polish and runtime verification checks (T-09)`

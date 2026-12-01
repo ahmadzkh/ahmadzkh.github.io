@@ -1,0 +1,26 @@
+---
+title: Frontend Interface & Interactive Lightbox Specification
+status: active
+owner: Ahmad Zaky Humami
+last_verified: 2026-12-01
+code_paths:
+  - src/index.css
+  - src/App.tsx
+---
+
+# Frontend Interface Specification
+
+## 1. Navigation & Responsive Shell
+- Single-row desktop header (`h-16`) with direct anchors to existing sections (`Projects`, `Experience`, `Credentials`, `Contact`) and Sakuga toggles for Language (`EN`/`ID`) and Theme (`Paper`/`Night Ink`).
+- Accessible mobile drawer sheet below `768px` (`Escape` closable, focusable controls, `>= 44x44px` tap targets) plus a compact bottom quick-action bar.
+
+## 2. Interactive Screenshot Lightbox
+- Accessible modal dialog (`role="dialog"`, `aria-modal="true"`) supporting multi-slide project inspection.
+- Controls: Previous/Next buttons, keyboard `ArrowLeft`/`ArrowRight`/`Escape`, click-to-zoom (`1x` <-> `1.75x`), manga page counter (`PAGE 01 / 04`), and per-slide technical captions.
+- Confidentiality guard: Projects marked `internal-enterprise` render a persistent NDA simulated-data notice banner inside the Lightbox and hide all external demo/repository links.
+
+## 3. 4-State UI Resilience
+- **Loading**: Paper-tone aspect-locked skeleton placeholder preventing Cumulative Layout Shift (CLS).
+- **Error**: Honest ink-framed error fallback with slide title (never substituting an unrelated project's screenshot).
+- **Empty / Filtered**: Accurate item count feedback and one-click filter reset.
+- **Success**: Full interactive keyboard and pointer parity across Light and Dark modes.
