@@ -137,3 +137,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Galeri `BudgetControl` masih menggunakan 4 SVG blueprint simulasi.
     - *Green*: Keempat slide merender tangkapan layar aplikasi nyata berdata dummy dengan watermark Jababeka & Co. serta proteksi anti-unduh, dan `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `feat(projects): replace BudgetControl blueprint placeholders with dummy-data WebP captures (T-17)`
+
+- [x] **T-18: Pembaruan Foto Profil Baru ke Format `.webp` (`profile-zaky.webp`)**
+  - **Persona**: `Frontend Developer`
+  - **Scope**: Mengonversi `public/images/profile-zaky.jpeg` menjadi `public/images/profile-zaky.webp` (`600x600`), menghapus berkas `.jpeg`, dan memperbarui `src/data/profile.ts` dengan cache-busting `?v=2`.
+  - **Agentic-TDD**:
+    - *Red*: Berkas `.jpeg` melanggar standar aset `.webp`-only dan foto profil lama masih tampil.
+    - *Green*: Hanya `profile-zaky.webp` tersisa di `public/images/`, `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `perf(assets): update profile photo to new graduation portrait WebP (T-18)`

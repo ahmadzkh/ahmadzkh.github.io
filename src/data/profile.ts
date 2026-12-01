@@ -36,7 +36,7 @@ export const PROFILE = {
   brandMark: "AZH",
   fullName: "Ahmad Zaky Humami",
   photo: {
-    src: "/images/profile-zaky.webp",
+    src: "/images/profile-zaky.webp?v=2",
     width: 600,
     height: 600,
     alt: "Portrait of Ahmad Zaky Humami",
