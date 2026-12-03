@@ -276,7 +276,7 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
                 {copy.projects.selectedHeading}
               </h3>
 
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {selectedProjects.map((project, idx) => {
                   const leadSlide = project.slides[0];
                   return (

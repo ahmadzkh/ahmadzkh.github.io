@@ -297,6 +297,52 @@ export const PROJECTS: readonly PortfolioProject[] = [
     ],
   },
   {
+    id: "ats-cv-studio",
+    slug: "ats-cv-studio",
+    tier: "selected",
+    category: "fullstack",
+    visibility: "public",
+    badgeLabel: "Public Live",
+    period: "2026",
+    title: "ATS CV Studio",
+    subtitle: {
+      en: "100% Client-Side Offline PWA ATS Resume Builder & PDF/DOCX Exporter",
+      id: "Pembuat CV ATS Offline PWA 100% Client-Side & Ekspor PDF/DOCX",
+    },
+    summary: {
+      en: "Client-side offline PWA for building, auditing, and exporting ATS-compliant resumes. Features live A4 preview, real-time ATS score audit, PDF/DOCX/JSON import-export, bilingual ID/EN templates, and Ctrl+K command navigation.",
+      id: "Aplikasi PWA offline sisi klien untuk menyusun, mengaudit, dan mengekspor CV ramah ATS. Dilengkapi pratinjau A4 langsung, skor audit ATS, impor-ekspor PDF/DOCX/JSON, templat dwibahasa ID/EN, dan navigasi Ctrl+K.",
+    },
+    highlights: {
+      en: [
+        "100% client-side offline PWA preserving full resume privacy without backend storage",
+        "Real-time ATS audit scoring alongside live A4 typography and spacing controls",
+      ],
+      id: [
+        "PWA offline 100% sisi klien yang menjaga privasi data CV tanpa penyimpanan server",
+        "Skor audit ATS langsung berdampingan dengan kontrol tipografi dan spasi kertas A4",
+      ],
+    },
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "PWA", "GSAP"],
+    liveUrl: "https://ats-cv-generator-six.vercel.app/",
+    slides: [
+      {
+        id: "ats-cv-studio-main",
+        src: "/images/projects/ats-cv-studio.webp",
+        width: 1008,
+        height: 640,
+        alt: {
+          en: "ATS CV Studio split workspace showing structured resume editor and live A4 preview",
+          id: "Ruang kerja terpisah ATS CV Studio menampilkan editor CV terstruktur dan pratinjau A4",
+        },
+        caption: {
+          en: "ATS CV Studio Workspace: Structured section editor, live ATS score indicator, and A4 export controls.",
+          id: "Ruang Kerja ATS CV Studio: Editor seksi terstruktur, indikator skor ATS langsung, dan kontrol ekspor A4.",
+        },
+      },
+    ],
+  },
+  {
     id: "mandiri-alumunium",
     slug: "mandiri-alumunium",
     tier: "selected",

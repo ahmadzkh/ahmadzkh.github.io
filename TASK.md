@@ -161,3 +161,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Berkas `.png` mentah (`754 KB`) melanggar standar `.webp`-only dan foto lama masih ter-cache.
     - *Green*: Hanya `profile-zaky.webp` tersisa di `public/images/`, `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `perf(assets): update profile photo from latest studio PNG to WebP (T-20)`
+
+- [x] **T-21: Penambahan Proyek Publik `ATS CV Studio` & Penyesuaian Grid 3-Kolom**
+  - **Persona**: `Frontend Developer`
+  - **Scope**: Mengambil tangkapan layar live `https://ats-cv-generator-six.vercel.app/` (`1008x640`, `23 KB` `.webp`), menambahkan entri `ats-cv-studio` di `src/data/projects.ts`, memperbarui grid `selectedProjects` menjadi 3 kolom (`lg:grid-cols-3`) di `ProjectShowcase.tsx`, dan memperbarui hitungan tab `All (7)` / `Semua (7)` di `uiCopy.ts`.
+  - **Agentic-TDD**:
+    - *Red*: `ATS CV Studio` belum terdaftar dan tab filter masih bertuliskan `All (6)`.
+    - *Green*: `ATS CV Studio` tampil pada grid 3 kolom seimbang dengan tautan live + Lightbox `.webp`, `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `feat(projects): add ATS CV Studio live PWA project and balance 3-col grid (T-21)`
