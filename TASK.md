@@ -153,3 +153,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Foto `80x80` terlalu kecil dan teks peran terjepit di samping foto.
     - *Green*: Foto tampil `144x144` pada baris pertama dan detail peran tampil lega pada baris kedua di desktop; `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `style(hero): stack desktop dossier portrait into two rows with larger frame (T-19)`
+
+- [x] **T-20: Pembaruan Foto Profil Studio Terbaru (`profile-zaky.png` -> `profile-zaky.webp`)**
+  - **Persona**: `Frontend Developer`
+  - **Scope**: Mengonversi `public/images/profile-zaky.png` menjadi `public/images/profile-zaky.webp` (`600x600`), menghapus berkas `.png`, dan memperbarui cache-busting `?v=3` di `src/data/profile.ts`.
+  - **Agentic-TDD**:
+    - *Red*: Berkas `.png` mentah (`754 KB`) melanggar standar `.webp`-only dan foto lama masih ter-cache.
+    - *Green*: Hanya `profile-zaky.webp` tersisa di `public/images/`, `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `perf(assets): update profile photo from latest studio PNG to WebP (T-20)`
