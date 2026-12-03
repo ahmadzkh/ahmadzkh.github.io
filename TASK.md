@@ -169,3 +169,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: `ATS CV Studio` belum terdaftar dan tab filter masih bertuliskan `All (6)`.
     - *Green*: `ATS CV Studio` tampil pada grid 3 kolom seimbang dengan tautan live + Lightbox `.webp`, `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `feat(projects): add ATS CV Studio live PWA project and balance 3-col grid (T-21)`
+
+- [x] **T-22: Penerapan Plan A Visibilitas Repo GitHub Selektif pada Kartu Proyek**
+  - **Persona**: `Frontend Developer`
+  - **Scope**: Menghapus `repoUrl` pada proyek komersial/produk (`Pytricity`, `Mandiri Alumunium`) di `src/data/projects.ts` sambil mempertahankan tautan repositori riset/ML (`SentiRank`, `Re:BestMajor`).
+  - **Agentic-TDD**:
+    - *Red*: Kartu `Pytricity` dan `Mandiri Alumunium` masih menampilkan tombol `GitHub`.
+    - *Green*: Hanya `SentiRank` dan `Re:BestMajor` yang menampilkan tautan `GitHub`; `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `chore(projects): apply selective GitHub repo visibility per Plan A (T-22)`

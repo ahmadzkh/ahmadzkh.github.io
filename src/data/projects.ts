@@ -230,7 +230,6 @@ export const PROJECTS: readonly PortfolioProject[] = [
     },
     stack: ["Next.js", "TypeScript", "PHP", "Laravel", "Tailwind CSS", "MySQL"],
     liveUrl: "https://pytrcity-frontend.vercel.app",
-    repoUrl: "https://github.com/ahmadzkh/Pytricity-2.0",
     slides: [
       {
         id: "pytricity-main",
@@ -371,7 +370,6 @@ export const PROJECTS: readonly PortfolioProject[] = [
     },
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://mandiri-alumunium.vercel.app",
-    repoUrl: "https://github.com/ahmadzkh/mandiri-alumunium",
     slides: [
       {
         id: "mandiri-main",
