@@ -339,9 +339,12 @@ sakuga-tabs::part(tab) {
 }
 
 sakuga-tooltip {
+  position: relative;
+  z-index: 30;
   margin-top: 0;
   display: inline-flex;
   align-items: center;
+  overflow: visible;
 }
 
 sakuga-tooltip::part(button) {

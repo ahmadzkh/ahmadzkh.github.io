@@ -121,10 +121,10 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
 
                   return (
                     <RevealPanel key={project.id} delayMs={Math.min(idx * 70, 210)}>
-                      <article className="manga-panel manga-panel-hover grid grid-cols-1 overflow-hidden lg:grid-cols-12">
+                      <article className="manga-panel manga-panel-hover grid grid-cols-1 lg:grid-cols-12">
                       {/* Clickable Media Stage */}
                       <div
-                        className={`relative min-w-0 border-b-2 border-[var(--ink-border)] lg:col-span-6 lg:border-b-0 ${
+                        className={`relative min-w-0 overflow-hidden border-b-2 border-[var(--ink-border)] lg:col-span-6 lg:border-b-0 ${
                           mediaOnRight
                             ? "lg:order-2 lg:border-l-2"
                             : "lg:order-1 lg:border-r-2"
@@ -168,7 +168,7 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
                             </span>
 
                             {isInternal ? (
-                              <div className="inline-flex items-center gap-2">
+                              <div className="relative z-20 inline-flex items-center gap-2">
                                 <span className="inline-flex items-center gap-1.5 border-2 border-[var(--accent-vermilion)] bg-[var(--accent-vermilion-soft)] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[var(--accent-vermilion)]">
                                   <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                                   {project.badgeLabel}

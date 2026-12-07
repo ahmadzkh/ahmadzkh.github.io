@@ -177,3 +177,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Kartu `Pytricity` dan `Mandiri Alumunium` masih menampilkan tombol `GitHub`.
     - *Green*: Hanya `SentiRank` dan `Re:BestMajor` yang menampilkan tautan `GitHub`; `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `chore(projects): apply selective GitHub repo visibility per Plan A (T-22)`
+
+- [x] **T-23: Perbaikan Clipping Popup Tooltip `?` pada Kartu Proyek Desktop**
+  - **Persona**: `Frontend Design Engineer`
+  - **Scope**: Memindahkan `overflow-hidden` dari `<article>` kartu ke kontainer media saja di `ProjectShowcase.tsx` serta menambahkan `z-index: 30` dan `overflow: visible` pada `sakuga-tooltip` di `src/index.css` agar balon tooltip `?` tampil utuh tanpa terpotong di batas atas kartu.
+  - **Agentic-TDD**:
+    - *Red*: Balon `<sakuga-tooltip>` terpotong oleh `overflow-hidden` pada `<article>`.
+    - *Green*: Balon tooltip tampil utuh di atas batas kartu saat hover/focus/tap, dan `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `fix(ui): prevent sakuga-tooltip speech bubble clipping inside project card (T-23)`
