@@ -185,3 +185,11 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Balon `<sakuga-tooltip>` terpotong oleh `overflow-hidden` pada `<article>`.
     - *Green*: Balon tooltip tampil utuh di atas batas kartu saat hover/focus/tap, dan `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `fix(ui): prevent sakuga-tooltip speech bubble clipping inside project card (T-23)`
+
+- [x] **T-24: Penurunan Sementara Showcase `BudgetControl ERP` & Pembersihan Aset Terkait**
+  - **Persona**: `Frontend Developer`
+  - **Scope**: Menghapus entri `budget-control` dari `src/data/projects.ts`, menghapus 4 gambar `budget-control-*.webp` + `jababeka-watermark.webp` agar tidak ada aset yatim di `dist/`, menyesuaikan label tab menjadi `All (6)` / `Enterprise & Systems` di `uiCopy.ts`, dan menyinkronkan `docs/10-product/prd.md`.
+  - **Agentic-TDD**:
+    - *Red*: Kartu `BudgetControl ERP` masih tampil dan tab masih bertuliskan `All (7)`.
+    - *Green*: Showcase menampilkan 6 proyek publik bersih (`3` Featured + `3` Selected), nol aset yatim di `public/images/`, dan `npm run lint && npm run build` lolos `exit code 0`.
+  - **Commit Target**: `chore(projects): temporarily drop BudgetControl showcase and orphan assets (T-24)`

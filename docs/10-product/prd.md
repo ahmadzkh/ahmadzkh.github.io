@@ -26,8 +26,8 @@ Present Ahmad Zaky Humami's verified software engineering track record across co
 
 ## 3. Content Curation Rules
 - **Curated 6-Project Roster**:
-  - **Featured Case Studies**: `BudgetControl` (`Internal Enterprise`, diagonal corporate watermark + anti-download/right-click guard, zero external links), `SentiRank` (`Public Live`), `Pytricity` (`Public Live` Next.js), `HRIS LepKom` (`Public Live`).
-  - **Selected Production Works**: `Mandiri Alumunium` (`Public Live`), `Re:BestMajor` (`Public Live`).
+  - **Featured Case Studies**: `SentiRank` (`Public Live`), `Pytricity` (`Public Live` Next.js), `HRIS LepKom` (`Public Live`).
+  - **Selected Production Works**: `ATS CV Studio` (`Public Live`), `Mandiri Alumunium` (`Public Live`), `Re:BestMajor` (`Public Live`).
 - **Hybrid Credentials**:
   - Visual `.webp` gallery for major verifiable certificates (Dicoding AWS/Python/JS, Hackathon BPK RI).
   - Highlighted 2x2 structured records for **BNSP Artificial Intelligence: Associate Data Scientist** (`15 Jul 2026`, valid 3 years), BNSP Level II Software Engineering, Coding Camp 2025 DBS Foundation, and 1st Place Bekasi Mayor Digital Competition.

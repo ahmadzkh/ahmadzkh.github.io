@@ -30,8 +30,8 @@ export const UI_COPY = {
     projects: {
       heading: "Selected Engineering Work",
       tabsLabel: "Filter projects by category",
-      tabAll: "All (7)",
-      tabEnterprise: "Internal & ERP",
+      tabAll: "All (6)",
+      tabEnterprise: "Enterprise & Systems",
       tabPublicMl: "Public & ML",
       featuredHeading: "Featured Case Studies",
       selectedHeading: "Additional Production Works",
@@ -122,8 +122,8 @@ export const UI_COPY = {
     projects: {
       heading: "Karya Rekayasa Pilihan",
       tabsLabel: "Saring proyek berdasarkan kategori",
-      tabAll: "Semua (7)",
-      tabEnterprise: "Internal & ERP",
+      tabAll: "Semua (6)",
+      tabEnterprise: "Enterprise & Sistem",
       tabPublicMl: "Publik & ML",
       featuredHeading: "Studi Kasus Utama",
       selectedHeading: "Karya Produksi Lainnya",
