@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="4" y="4" width="52" height="52" rx="8" fill="#FAF9F5" stroke="#111114" stroke-width="4"/>
+  <rect x="10" y="10" width="44" height="44" rx="5" fill="#DC2626"/>
+  <text x="32" y="39" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="900" font-style="italic" text-anchor="middle">AZH</text>
+</svg>
