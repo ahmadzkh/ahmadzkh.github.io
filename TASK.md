@@ -193,3 +193,77 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Red*: Kartu `BudgetControl ERP` masih tampil dan tab masih bertuliskan `All (7)`.
     - *Green*: Showcase menampilkan 6 proyek publik bersih (`3` Featured + `3` Selected), nol aset yatim di `public/images/`, dan `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `chore(projects): temporarily drop BudgetControl showcase and orphan assets (T-24)`
+
+## Upgrade Motion V2
+
+- [x] **T-25: Buka aturan desain**
+  - **Persona**: Design Engineer.
+  - **Scope**: Selaraskan DESIGN.md dan AGENTS.md dengan Motion 5, stack baru, tipografi, dan pengecualian OG .jpg; daftarkan T-26 sampai T-36.
+  - **Agentic-TDD**: Red: aturan Sakuga lama bertentangan dengan plan. Green: dokumen aturan konsisten, lint dan build lolos.
+  - **Commit Target**: `docs(design): allow motion v2 stack (T-25)`
+
+- [ ] **T-26: Perbaiki bug dasar**
+  - **Persona**: Frontend Developer.
+  - **Scope**: Perbaiki clipping screenshot, animasi tutup drawer, persistensi bahasa, tema sistem, Retry lokal, tabel Progate mobile, dan CI.
+  - **Agentic-TDD**: Red: screenshot terpotong dan drawer tutup tanpa transisi. Green: viewport 360, 1024, 1366, 1920 benar; lint dan build lolos.
+  - **Commit Target**: `fix(ui): repair media, drawer, preferences, and mobile ledger (T-26)`
+
+- [ ] **T-27: Ganti gambar showcase**
+  - **Persona**: Frontend Developer.
+  - **Scope**: Tambah slide nyata 16:10 dalam dua ukuran WebP, BrowserFrame, caption EN/ID, srcSet, dan sizes. Layar terlindung memerlukan materi demo pemilik.
+  - **Agentic-TDD**: Red: tiap proyek hanya punya satu slide. Green: galeri multi-slide tanpa data pribadi, dimensi dan ukuran aset sesuai plan.
+  - **Commit Target**: `feat(projects): expand real showcase galleries (T-27)`
+
+- [ ] **T-28: Tipografi dan token**
+  - **Persona**: Design Engineer.
+  - **Scope**: Font lokal variable, tiga level panel, token gerak dan bayangan, tanpa Google Fonts.
+  - **Agentic-TDD**: Red: font eksternal render-blocking. Green: font lokal, CLS di bawah 0,05, lint dan build lolos.
+  - **Commit Target**: `style(design): establish editorial typography and panel hierarchy (T-28)`
+
+- [ ] **T-29: Fondasi motion**
+  - **Persona**: Frontend Developer.
+  - **Scope**: GSAP, ScrollTrigger, SplitText, Lenis, View Transitions, dan scroll lock konsisten.
+  - **Agentic-TDD**: Red: scroll lock tersebar. Green: reduced motion dan navigasi anchor tetap bekerja.
+  - **Commit Target**: `feat(motion): add shared scroll and transition foundation (T-29)`
+
+- [ ] **T-30: Ganti Sakuga**
+  - **Persona**: Frontend Developer.
+  - **Scope**: MangaButton, FilterTabs, Tooltip, Toast, hapus Sakuga, transisi filter.
+  - **Agentic-TDD**: Red: bundle Sakuga masih dimuat. Green: kontrol keyboard dan filter bekerja, bundle turun.
+  - **Commit Target**: `refactor(ui): replace sakuga controls with local primitives (T-30)`
+
+- [ ] **T-31: Intro dan hero**
+  - **Persona**: Design Engineer.
+  - **Scope**: Intro sekali per sesi maksimal 900ms, hero tiga panel, animasi headline, marquee stack.
+  - **Agentic-TDD**: Red: preloader berulang setiap refresh. Green: reduced motion langsung tampil dan konten selalu tersedia.
+  - **Commit Target**: `feat(hero): choreograph manga intro and hero spread (T-31)`
+
+- [ ] **T-32: Showcase tumpukan halaman**
+  - **Persona**: Design Engineer.
+  - **Scope**: Sticky stack kondisional, wipe media, kursor Lihat, rotasi slide karya pendukung.
+  - **Agentic-TDD**: Red: kartu masih reveal seragam. Green: stack aktif pada layar cukup tinggi dan mati pada layar pendek.
+  - **Commit Target**: `feat(projects): stack featured manga spreads (T-32)`
+
+- [ ] **T-33: Lightbox dan studi kasus**
+  - **Persona**: Frontend Developer.
+  - **Scope**: Dialog lazy, fokus, swipe, transisi media, field studi kasus opsional tanpa konten rekaan.
+  - **Agentic-TDD**: Red: fokus dan scroll lock bocor saat Escape. Green: dialog dapat ditutup berulang dan fokus kembali.
+  - **Commit Target**: `feat(projects): build accessible case study lightbox (T-33)`
+
+- [ ] **T-34: About dan seksi akhir**
+  - **Persona**: Design Engineer.
+  - **Scope**: Pindah bio, animasi timeline, matriks skill, tilt sertifikat, kontak, navbar progres.
+  - **Agentic-TDD**: Red: bio terkubur dan navbar tak menunjukkan posisi. Green: alur baca dan kontrol bekerja pada mobile dan desktop.
+  - **Commit Target**: `feat(sections): refine about, experience, credentials, and contact (T-34)`
+
+- [ ] **T-35: Shader halftone opsional**
+  - **Persona**: Performance Engineer.
+  - **Scope**: Shader OGL lazy pada desktop pointer fine, DPR terbatas dan pause saat tidak terlihat.
+  - **Agentic-TDD**: Red: WebGL berjalan di mobile. Green: chunk opsional dan fallback tanpa WebGL.
+  - **Commit Target**: `feat(hero): add optional lazy halftone shader (T-35)`
+
+- [ ] **T-36: Tema, SEO, performa, dan QA**
+  - **Persona**: QA Specialist.
+  - **Scope**: Transisi tema, metadata SEO, OG image, sitemap, robots, preload, audit breakpoint, bahasa dan motion.
+  - **Agentic-TDD**: Red: OG dan canonical absen. Green: target Lighthouse dan web vitals dalam plan tercapai.
+  - **Commit Target**: `chore(qa): finish SEO, performance, and runtime gates (T-36)`
