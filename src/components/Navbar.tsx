@@ -120,20 +120,20 @@ export function Navbar({ lang, onToggleLang, theme, onToggleTheme, copy }: Navba
         aria-modal={drawerOpen}
         aria-hidden={!drawerOpen}
         aria-label="Mobile navigation"
-        className={`fixed inset-0 z-50 flex md:hidden transition-visibility duration-400 ${
+        className={`fixed inset-0 z-50 flex md:hidden transition-[visibility] duration-[450ms] ${
           drawerOpen ? "pointer-events-auto visible" : "pointer-events-none invisible"
         }`}
       >
         <div
           onClick={() => setDrawerOpen(false)}
           aria-hidden="true"
-          className={`fixed inset-0 bg-black/65 transition-opacity duration-400 ease-out ${
+          className={`fixed inset-0 bg-black/65 transition-opacity duration-[450ms] ease-out ${
             drawerOpen ? "opacity-100" : "opacity-0"
           }`}
         />
 
         <aside
-          className={`relative z-10 flex h-dvh w-76 max-w-[85vw] flex-col border-r-2 border-[var(--ink-border)] bg-[var(--surface-paper)] p-5 shadow-[8px_0_0_var(--ink-shadow)] transition-transform duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`relative z-10 flex h-dvh w-76 max-w-[85vw] flex-col border-r-2 border-[var(--ink-border)] bg-[var(--surface-paper)] p-5 shadow-[8px_0_0_var(--ink-shadow)] transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
             drawerOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >

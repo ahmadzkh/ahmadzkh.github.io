@@ -13,6 +13,7 @@ interface SmartMediaProps {
   protectedWatermark?: string;
   errorTitle: string;
   errorHint: string;
+  retryLabel: string;
 }
 
 export function SmartMedia({
@@ -26,6 +27,7 @@ export function SmartMedia({
   protectedWatermark,
   errorTitle,
   errorHint,
+  retryLabel,
 }: SmartMediaProps) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -70,7 +72,7 @@ export function SmartMedia({
             className="mt-1 inline-flex min-h-9 items-center gap-1.5 border-2 border-[var(--ink-border)] bg-[var(--surface-panel)] px-3 text-xs font-bold text-[var(--ink-primary)]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            Retry
+            {retryLabel}
           </button>
         </div>
       ) : (

@@ -202,7 +202,7 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
   - **Agentic-TDD**: Red: aturan Sakuga lama bertentangan dengan plan. Green: dokumen aturan konsisten, lint dan build lolos.
   - **Commit Target**: `docs(design): allow motion v2 stack (T-25)`
 
-- [ ] **T-26: Perbaiki bug dasar**
+- [x] **T-26: Perbaiki bug dasar**
   - **Persona**: Frontend Developer.
   - **Scope**: Perbaiki clipping screenshot, animasi tutup drawer, persistensi bahasa, tema sistem, Retry lokal, tabel Progate mobile, dan CI.
   - **Agentic-TDD**: Red: screenshot terpotong dan drawer tutup tanpa transisi. Green: viewport 360, 1024, 1366, 1920 benar; lint dan build lolos.

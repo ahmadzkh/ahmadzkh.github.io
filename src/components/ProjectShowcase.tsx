@@ -124,7 +124,7 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
                       <article className="manga-panel manga-panel-hover grid grid-cols-1 lg:grid-cols-12">
                       {/* Clickable Media Stage */}
                       <div
-                        className={`relative min-w-0 overflow-hidden border-b-2 border-[var(--ink-border)] lg:col-span-6 lg:border-b-0 ${
+                        className={`relative min-w-0 overflow-hidden border-b-2 border-[var(--ink-border)] lg:col-span-6 lg:flex lg:items-center lg:bg-[var(--surface-subtle)] lg:p-5 lg:border-b-0 ${
                           mediaOnRight
                             ? "lg:order-2 lg:border-l-2"
                             : "lg:order-1 lg:border-r-2"
@@ -134,18 +134,19 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
                           type="button"
                           onClick={() => openProjectGallery(project, 0)}
                           aria-label={`${copy.projects.openGallery}: ${project.title}`}
-                          className="group relative block h-full w-full cursor-zoom-in text-left focus-visible:outline-offset-[-3px]"
+                          className="group relative block w-full cursor-zoom-in border-2 border-[var(--ink-border)] text-left focus-visible:outline-offset-[-3px]"
                         >
                           <SmartMedia
                             src={leadSlide.src}
                             alt={leadSlide.alt[lang]}
                             width={leadSlide.width}
                             height={leadSlide.height}
-                            aspectClass="aspect-[16/10] lg:h-full lg:aspect-auto"
-                            imgClassName="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                            aspectClass="aspect-[16/10]"
+                            imgClassName="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                             protectedWatermark={isInternal ? project.watermarkLabel : undefined}
                             errorTitle={copy.projects.imageErrorTitle}
                             errorHint={copy.projects.imageErrorHint}
+                            retryLabel={copy.projects.imageRetry}
                           />
 
                           <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 border-2 border-[var(--ink-border)] bg-[var(--surface-panel)] px-2.5 py-1 font-mono text-xs font-bold text-[var(--ink-primary)] shadow-[2px_2px_0_var(--ink-shadow)]">
@@ -297,6 +298,7 @@ export function ProjectShowcase({ lang, copy, onOpenLightbox }: ProjectShowcaseP
                           imgClassName="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
                           errorTitle={copy.projects.imageErrorTitle}
                           errorHint={copy.projects.imageErrorHint}
+                          retryLabel={copy.projects.imageRetry}
                         />
                       </button>
 

@@ -118,6 +118,7 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
                   imgClassName="object-cover transition-transform duration-200 group-hover:scale-[1.03]"
                   errorTitle={copy.projects.imageErrorTitle}
                   errorHint={copy.projects.imageErrorHint}
+                  retryLabel={copy.projects.imageRetry}
                 />
                 <span className="absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center border-2 border-[var(--ink-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] shadow-[2px_2px_0_var(--ink-shadow)]">
                   <ZoomIn className="h-4 w-4" aria-hidden="true" />
@@ -149,7 +150,19 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
           </p>
         </div>
 
-        <div className="manga-panel-flat overflow-x-auto">
+        <details className="manga-panel-flat sm:hidden">
+          <summary className="cursor-pointer p-4 text-sm font-bold text-[var(--ink-primary)]">{copy.credentials.ledgerExpand}</summary>
+          <div className="divide-y divide-[var(--ink-hairline)] border-t border-[var(--ink-hairline)]">
+            {PROGATE_LEDGER.map((item) => (
+              <div key={item.id} className="space-y-1 p-4 text-sm">
+                <p className="font-bold text-[var(--ink-primary)]">{item.course}</p>
+                <p className="text-[var(--ink-muted)]">{item.issuer} · {item.year}</p>
+                <p className="text-[var(--ink-muted)]">{item.track[lang]}</p>
+              </div>
+            ))}
+          </div>
+        </details>
+        <div className="manga-panel-flat hidden overflow-x-auto sm:block">
           <table className="w-full min-w-[540px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b-2 border-[var(--ink-border)] bg-[var(--surface-subtle)] font-mono text-xs font-bold uppercase text-[var(--ink-primary)]">

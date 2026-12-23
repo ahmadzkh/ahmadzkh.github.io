@@ -17,8 +17,18 @@ function getInitialTheme(): "light" | "dark" {
   return "light";
 }
 
+function getInitialLang(): Lang {
+  try {
+    const saved = localStorage.getItem("azh-lang");
+    if (saved === "en" || saved === "id") return saved;
+  } catch {
+    // Continue with the browser language when storage is unavailable.
+  }
+  return navigator.language.toLowerCase().startsWith("id") ? "id" : "en";
+}
+
 export default function App() {
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useState<Lang>(getInitialLang);
   const [theme, setTheme] = useState<"light" | "dark">(getInitialTheme);
   const [lightboxSession, setLightboxSession] = useState<LightboxSession | null>(null);
   const [preloaderDone, setPreloaderDone] = useState(false);
@@ -30,6 +40,11 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    try {
+      localStorage.setItem("azh-lang", lang);
+    } catch {
+      // Ignore restricted storage contexts.
+    }
   }, [lang]);
 
   useEffect(() => {

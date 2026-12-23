@@ -34,7 +34,7 @@
       (function () {
         try {
           var saved = localStorage.getItem("azh-theme");
-          if (saved === "dark") {
+          if (saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
             document.documentElement.classList.add("dark");
           }
         } catch (_e) {}

@@ -45,6 +45,7 @@ export const UI_COPY = {
       resetFilter: "Show all projects",
       imageErrorTitle: "Preview image unavailable",
       imageErrorHint: "Asset failed to load. Check network or retry.",
+      imageRetry: "Retry",
     },
     lightbox: {
       close: "Close gallery",
@@ -75,6 +76,7 @@ export const UI_COPY = {
       ledgerHeading: "Foundational Course Ledger (Progate, 2020)",
       ledgerNote:
         "Recorded as a compact text index to keep page payload lightweight while preserving complete learning history.",
+      ledgerExpand: "Show course records",
       colCourse: "Certificate",
       colIssuer: "Issuer",
       colYear: "Year",
@@ -137,6 +139,7 @@ export const UI_COPY = {
       resetFilter: "Tampilkan semua proyek",
       imageErrorTitle: "Gambar pratinjau tidak tersedia",
       imageErrorHint: "Aset gagal dimuat. Periksa koneksi atau muat ulang.",
+      imageRetry: "Coba lagi",
     },
     lightbox: {
       close: "Tutup galeri",
@@ -167,6 +170,7 @@ export const UI_COPY = {
       ledgerHeading: "Indeks Pelatihan Dasar (Progate, 2020)",
       ledgerNote:
         "Disajikan dalam format daftar teks ringkas agar bobot halaman tetap ringan tanpa menghilangkan riwayat pelatihan.",
+      ledgerExpand: "Tampilkan daftar pelatihan",
       colCourse: "Nama Sertifikat",
       colIssuer: "Penerbit",
       colYear: "Tahun",
