@@ -245,3 +245,8 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
   - **Persona**: Frontend Design Engineer.
   - **Scope**: Menghapus tumpukan `drop-shadow` ganda yang memperhalus bayangan agar kembali ke `drop-shadow(8px 8px 0 var(--ink-shadow))` tajam di `src/index.css`, serta membangun ulang `public/images/zaky-manga-hero.webp` (`417x800`, `35,9 KB`, `?v=3`) menggunakan separable Gaussian contour smoothing + outline putih solid seragam yang diverifikasi langsung di atas latar gelap/vermilion.
   - **Commit Target**: `fix(hero): smooth white sticker outline and restore pure sharp neobrutalism shadow (T-34)`
+
+- [x] **T-35: Pengurutan Ulang Cover & Galeri Bekasi Mayor Rotating Trophy**
+  - **Persona**: Frontend Developer.
+  - **Scope**: Mengatur `cover` dan slide `01` `juara-1-bekasi` di `src/data/moments.ts` ke `lomba-digital-team-stadium.webp`, slide `02` ke `lomba-digital-winners-group.webp`, dan slide `03` ke `lomba-digital-trophy.webp`.
+  - **Commit Target**: `chore(moments): reorder Bekasi Mayor Trophy cover and gallery slides (T-35)`

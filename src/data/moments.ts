@@ -144,36 +144,22 @@ export const ACHIEVEMENTS: readonly AchievementItem[] = [
       id: "Meraih Juara 1 tingkat kota bidang Rekayasa Perangkat Lunak atas pengembangan aplikasi web fungsional.",
     },
     cover: {
-      id: "ach-lomba-trophy",
-      src: "/images/moments/lomba-digital-trophy.webp",
+      id: "ach-lomba-team-stadium",
+      src: "/images/moments/lomba-digital-team-stadium.webp",
       width: 1080,
       height: 513,
       alt: {
-        en: "1st Place trophy and prize check for Lomba Digital Siswa 2021",
-        id: "Piala Juara 1 dan hadiah Lomba Digital Siswa 2021",
+        en: "Awarding team photo at Patriot Candrabhaga Stadium",
+        id: "Foto tim penyerahan piala di Stadion Patriot Candrabhaga",
       },
       caption: {
-        en: "1st Place Trophy: Lomba Digital Siswa 2021 Software Engineering Division (Rp 3.500.000).",
-        id: "Piala Juara 1: Lomba Digital Siswa 2021 Bidang Rekayasa Perangkat Lunak (Rp 3.500.000).",
+        en: "SMKN 1 Kota Bekasi team receiving the 1st Place trophy at the stadium ceremony.",
+        id: "Tim SMKN 1 Kota Bekasi menerima piala Juara 1 pada seremoni stadion.",
       },
     },
     gallery: [
       {
         id: "ach-lomba-1",
-        src: "/images/moments/lomba-digital-trophy.webp",
-        width: 1080,
-        height: 513,
-        alt: {
-          en: "1st Place trophy close-up",
-          id: "Foto dekat piala Juara 1",
-        },
-        caption: {
-          en: "Bekasi Mayor Rotating Trophy for Software Engineering.",
-          id: "Piala Bergilir Walikota Bekasi bidang Rekayasa Perangkat Lunak.",
-        },
-      },
-      {
-        id: "ach-lomba-2",
         src: "/images/moments/lomba-digital-team-stadium.webp",
         width: 1080,
         height: 513,
@@ -187,7 +173,7 @@ export const ACHIEVEMENTS: readonly AchievementItem[] = [
         },
       },
       {
-        id: "ach-lomba-3",
+        id: "ach-lomba-2",
         src: "/images/moments/lomba-digital-winners-group.webp",
         width: 1080,
         height: 513,
@@ -198,6 +184,20 @@ export const ACHIEVEMENTS: readonly AchievementItem[] = [
         caption: {
           en: "Group photo with all Lomba Digital Siswa 2021 winners.",
           id: "Foto bersama seluruh pemenang Lomba Digital Siswa 2021.",
+        },
+      },
+      {
+        id: "ach-lomba-3",
+        src: "/images/moments/lomba-digital-trophy.webp",
+        width: 1080,
+        height: 513,
+        alt: {
+          en: "1st Place trophy close-up",
+          id: "Foto dekat piala Juara 1",
+        },
+        caption: {
+          en: "Bekasi Mayor Rotating Trophy for Software Engineering.",
+          id: "Piala Bergilir Walikota Bekasi bidang Rekayasa Perangkat Lunak.",
         },
       },
     ],
