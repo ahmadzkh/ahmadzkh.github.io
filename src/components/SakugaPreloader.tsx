@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { PROFILE } from "../data/profile";
 import type { UiCopy } from "../data/uiCopy";
+import { lockScroll, prefersReducedMotion, unlockScroll } from "../lib/motion";
 import type { SakugaProgressElement } from "../lib/sakuga/register";
 
 interface SakugaPreloaderProps {
   copy: UiCopy;
   onFinish: () => void;
 }
+
+const SESSION_KEY = "azh-intro-v2";
 
 interface SwarmCursorSpec {
   readonly id: string;
@@ -17,23 +20,21 @@ interface SwarmCursorSpec {
 }
 
 const SWARM_CURSORS: readonly SwarmCursorSpec[] = [
-  { id: "c1", angleDeg: 18, radiusPx: 58, ring: "inner", accent: true },
-  { id: "c2", angleDeg: 90, radiusPx: 62, ring: "inner", accent: false },
-  { id: "c3", angleDeg: 162, radiusPx: 56, ring: "inner", accent: false },
-  { id: "c4", angleDeg: 234, radiusPx: 62, ring: "inner", accent: true },
-  { id: "c5", angleDeg: 306, radiusPx: 58, ring: "inner", accent: false },
-  { id: "c6", angleDeg: 0, radiusPx: 88, ring: "outer", accent: false },
-  { id: "c7", angleDeg: 72, radiusPx: 92, ring: "outer", accent: true },
-  { id: "c8", angleDeg: 144, radiusPx: 86, ring: "outer", accent: false },
-  { id: "c9", angleDeg: 216, radiusPx: 92, ring: "outer", accent: false },
-  { id: "c10", angleDeg: 288, radiusPx: 88, ring: "outer", accent: false },
+  { id: "c1", angleDeg: 20, radiusPx: 50, ring: "inner", accent: true },
+  { id: "c2", angleDeg: 110, radiusPx: 54, ring: "inner", accent: false },
+  { id: "c3", angleDeg: 200, radiusPx: 48, ring: "inner", accent: false },
+  { id: "c4", angleDeg: 290, radiusPx: 52, ring: "inner", accent: true },
+  { id: "c5", angleDeg: 55, radiusPx: 72, ring: "outer", accent: false },
+  { id: "c6", angleDeg: 145, radiusPx: 76, ring: "outer", accent: true },
+  { id: "c7", angleDeg: 235, radiusPx: 72, ring: "outer", accent: false },
+  { id: "c8", angleDeg: 325, radiusPx: 74, ring: "outer", accent: false },
 ] as const;
 
 function InkPointer({ accent }: { accent: boolean }) {
   return (
     <svg
-      width="18"
-      height="18"
+      width="16"
+      height="16"
       viewBox="0 0 24 24"
       aria-hidden="true"
       className="drop-shadow-[2px_2px_0_var(--ink-shadow)]"
@@ -50,73 +51,80 @@ function InkPointer({ accent }: { accent: boolean }) {
 }
 
 export function SakugaPreloader({ copy, onFinish }: SakugaPreloaderProps) {
+  const [shouldShow] = useState(() => {
+    if (typeof window === "undefined") return false;
+    if (prefersReducedMotion()) return false;
+    try {
+      return sessionStorage.getItem(SESSION_KEY) !== "1";
+    } catch {
+      return true;
+    }
+  });
+
   const progressRef = useRef<SakugaProgressElement>(null);
+  const [percent, setPercent] = useState(shouldShow ? 0 : 100);
+  const [checksShown, setChecksShown] = useState(shouldShow ? 0 : 4);
   const [exiting, setExiting] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  const [hidden, setHidden] = useState(!shouldShow);
 
   useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (!shouldShow) {
+      onFinish();
+      return;
+    }
 
-    const reducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
+    lockScroll();
     let completed = false;
     const timers: number[] = [];
 
     const triggerExit = () => {
       if (completed) return;
       completed = true;
+      try {
+        sessionStorage.setItem(SESSION_KEY, "1");
+      } catch {
+        // Ignore restricted session storage contexts.
+      }
+      setPercent(100);
+      setChecksShown(copy.preloader.terminalChecks.length);
       setExiting(true);
       onFinish();
-      document.body.style.overflow = prevOverflow;
-      const unmountTimer = window.setTimeout(() => {
-        setHidden(true);
-      }, reducedMotion ? 120 : 560);
-      timers.push(unmountTimer);
+      unlockScroll();
+      timers.push(window.setTimeout(() => setHidden(true), 520));
     };
 
     const el = progressRef.current;
+    const milestones = [
+      { delay: 80, pct: 24, checks: 1 },
+      { delay: 320, pct: 56, checks: 2 },
+      { delay: 620, pct: 82, checks: 3 },
+      { delay: 900, pct: 100, checks: 4 },
+    ];
 
-    if (reducedMotion) {
-      el?.set?.(1, true);
-      timers.push(window.setTimeout(triggerExit, 220));
-    } else {
-      const onSakugaDone = () => {
-        timers.push(window.setTimeout(triggerExit, 440));
-      };
-      el?.addEventListener("sakuga:done", onSakugaDone);
-
-      timers.push(window.setTimeout(() => el?.set?.(0.32), 90));
-      timers.push(window.setTimeout(() => el?.set?.(0.68), 420));
-      timers.push(window.setTimeout(() => el?.set?.(0.91), 760));
+    milestones.forEach(({ delay, pct, checks }) => {
       timers.push(
         window.setTimeout(() => {
-          const finishNow = () => el?.set?.(1);
-          if (document.readyState === "complete") {
-            finishNow();
-          } else {
-            window.addEventListener("load", finishNow, { once: true });
-            timers.push(window.setTimeout(finishNow, 500));
-          }
-        }, 1080)
+          setPercent(pct);
+          setChecksShown(checks);
+          el?.set?.(pct / 100);
+        }, delay)
       );
+    });
 
-      timers.push(window.setTimeout(triggerExit, 2700));
+    const onDone = () => {
+      timers.push(window.setTimeout(triggerExit, 220));
+    };
+    el?.addEventListener("sakuga:done", onDone);
 
-      return () => {
-        el?.removeEventListener("sakuga:done", onSakugaDone);
-        timers.forEach((id) => window.clearTimeout(id));
-        document.body.style.overflow = prevOverflow;
-      };
-    }
+    // Hard ceiling so intro never drags
+    timers.push(window.setTimeout(triggerExit, 1550));
 
     return () => {
+      el?.removeEventListener("sakuga:done", onDone);
       timers.forEach((id) => window.clearTimeout(id));
-      document.body.style.overflow = prevOverflow;
+      if (!completed) unlockScroll();
     };
-  }, [onFinish]);
+  }, [shouldShow, onFinish, copy.preloader.terminalChecks.length]);
 
   if (hidden) return null;
 
@@ -127,68 +135,113 @@ export function SakugaPreloader({ copy, onFinish }: SakugaPreloaderProps) {
     <div
       aria-busy={!exiting}
       aria-label={copy.preloader.label}
-      className={`fixed inset-0 z-[70] flex flex-col items-center justify-center bg-[var(--surface-paper)] px-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`manga-grid-bg fixed inset-0 z-[70] flex flex-col justify-between bg-[var(--surface-paper)] p-5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 ${
         exiting ? "pointer-events-none -translate-y-full opacity-0" : "translate-y-0 opacity-100"
       }`}
     >
-      <div className="manga-panel manga-halftone flex w-full max-w-md flex-col items-center gap-4 px-6 py-8 text-center">
-        {/* Bounded Sumi-Ink Cursor Swarm Orbiting AZH Emblem */}
-        <div className="relative flex h-44 w-44 items-center justify-center" aria-hidden="true">
-          <div className="swarm-ring-inner pointer-events-none absolute inset-0 flex items-center justify-center">
-            {innerCursors.map((c) => (
-              <div
-                key={c.id}
-                style={{
-                  transform: `rotate(${c.angleDeg}deg) translateY(-${
-                    exiting ? c.radiusPx + 75 : c.radiusPx
-                  }px) rotate(-145deg) scale(${exiting ? 0.55 : 1})`,
-                  opacity: exiting ? 0 : 1,
-                }}
-                className="absolute transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              >
-                <InkPointer accent={c.accent} />
+      {/* Top Bar */}
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
+        <span className="inline-flex h-10 w-12 items-center justify-center border-2 border-[var(--ink-border)] bg-[var(--accent-vermilion)] font-mono text-sm font-extrabold italic text-white shadow-[3px_3px_0_var(--ink-shadow)]">
+          {PROFILE.brandMark}
+        </span>
+        <span className="border-2 border-[var(--ink-border)] bg-[var(--surface-panel)] px-3 py-1 font-mono text-xs font-extrabold tracking-wider text-[var(--ink-primary)] shadow-[3px_3px_0_var(--ink-shadow)]">
+          {copy.preloader.yearBadge}
+        </span>
+      </div>
+
+      {/* Center Split: Counter + Cursor Swarm | Tilted Terminal Card */}
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-12">
+        <div className="flex flex-col items-center gap-4 text-center md:col-span-6 md:items-start md:text-left">
+          <div className="flex items-center gap-5">
+            <p className="font-mono text-[clamp(3.6rem,9vw,6.2rem)] font-extrabold italic leading-none tracking-tight text-[var(--accent-vermilion)] [text-shadow:5px_5px_0_var(--ink-shadow)] tabular-nums">
+              {String(percent).padStart(2, "0")}%
+            </p>
+            <div className="relative hidden h-28 w-28 items-center justify-center sm:flex" aria-hidden="true">
+              <div className="swarm-ring-inner pointer-events-none absolute inset-0 flex items-center justify-center">
+                {innerCursors.map((c) => (
+                  <div
+                    key={c.id}
+                    style={{
+                      transform: `rotate(${c.angleDeg}deg) translateY(-${
+                        exiting ? c.radiusPx + 55 : c.radiusPx
+                      }px) rotate(-145deg)`,
+                      opacity: exiting ? 0 : 1,
+                    }}
+                    className="absolute transition-all duration-400"
+                  >
+                    <InkPointer accent={c.accent} />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-
-          <div className="swarm-ring-outer pointer-events-none absolute inset-0 flex items-center justify-center">
-            {outerCursors.map((c) => (
-              <div
-                key={c.id}
-                style={{
-                  transform: `rotate(${c.angleDeg}deg) translateY(-${
-                    exiting ? c.radiusPx + 95 : c.radiusPx
-                  }px) rotate(-145deg) scale(${exiting ? 0.45 : 0.92})`,
-                  opacity: exiting ? 0 : 0.9,
-                }}
-                className="absolute transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              >
-                <InkPointer accent={c.accent} />
+              <div className="swarm-ring-outer pointer-events-none absolute inset-0 flex items-center justify-center">
+                {outerCursors.map((c) => (
+                  <div
+                    key={c.id}
+                    style={{
+                      transform: `rotate(${c.angleDeg}deg) translateY(-${
+                        exiting ? c.radiusPx + 70 : c.radiusPx
+                      }px) rotate(-145deg) scale(0.9)`,
+                      opacity: exiting ? 0 : 0.85,
+                    }}
+                    className="absolute transition-all duration-400"
+                  >
+                    <InkPointer accent={c.accent} />
+                  </div>
+                ))}
               </div>
-            ))}
+              <span className="h-9 w-11 border-2 border-[var(--ink-border)] bg-[var(--ink-primary)] font-mono text-[11px] font-extrabold italic leading-8 text-center text-[var(--surface-paper)]">
+                {PROFILE.brandMark}
+              </span>
+            </div>
           </div>
 
-          <div
-            className={`relative z-10 flex h-14 w-16 items-center justify-center border-2 border-[var(--ink-border)] bg-[var(--accent-vermilion)] font-mono text-base font-extrabold italic tracking-tight text-white shadow-[4px_4px_0_var(--ink-shadow)] transition-transform duration-400 ${
-              exiting ? "scale-110" : "scale-100"
-            }`}
-          >
-            {PROFILE.brandMark}
-          </div>
-        </div>
-
-        <div className="space-y-0.5">
-          <p className="text-base font-extrabold tracking-tight text-[var(--ink-primary)]">
-            {PROFILE.fullName}
-          </p>
-          <p className="font-mono text-xs font-semibold text-[var(--ink-muted)]">
+          <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--ink-muted)]">
             {copy.preloader.caption}
           </p>
         </div>
 
-        <div className="flex w-full justify-center pt-1">
-          <sakuga-progress ref={progressRef} label={copy.preloader.label} />
+        <div className="md:col-span-6">
+          <div className="border-2 border-[var(--ink-border)] bg-[#111114] text-[#f5f4ef] shadow-[8px_8px_0_var(--accent-vermilion)] md:rotate-[1.5deg]">
+            <div className="flex items-center justify-between border-b-2 border-[#f5f4ef]/20 px-4 py-2.5">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#ef4444]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#f59e0b]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#22c55e]" />
+              </div>
+              <span className="font-mono text-[11px] font-semibold text-[#b2b0bc]">
+                {copy.preloader.terminalTitle}
+              </span>
+            </div>
+
+            <div className="space-y-2 p-5 font-mono text-xs leading-relaxed sm:text-sm">
+              <p className="text-[#ef4444]">{copy.preloader.terminalCmd}</p>
+              <p className="font-bold text-white">{copy.preloader.terminalGreeting}</p>
+              <ul className="space-y-1 pt-1">
+                {copy.preloader.terminalChecks.map((line, i) => (
+                  <li
+                    key={line}
+                    className={`flex items-center gap-2 transition-all duration-300 ${
+                      i < checksShown ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"
+                    }`}
+                  >
+                    <span className="font-bold text-[#ef4444]">[OK]</span>
+                    <span className="text-[#e4e2dc]">{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
+      </div>
+
+      {/* Bottom Progress Bar */}
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-sm font-extrabold text-[var(--ink-primary)]">{PROFILE.fullName}</p>
+          <p className="font-mono text-xs text-[var(--ink-muted)]">{copy.preloader.roleLine}</p>
+        </div>
+
+        <sakuga-progress ref={progressRef} label={copy.preloader.label} />
       </div>
     </div>
   );
