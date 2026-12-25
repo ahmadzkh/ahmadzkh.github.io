@@ -240,3 +240,8 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
   - **Persona**: Frontend Design Engineer.
   - **Scope**: Membangun ulang `public/images/zaky-manga-hero.webp` (`372x769`, `32,6 KB`) dari foto asli `_raw_assets/` dengan warna kulit dan pakaian natural (tanpa desaturasi), menambahkan outline stiker putih `#FFFFFF` anti-aliased (`8px` source radius), serta mempertahankan bayangan tajam hitam (`drop-shadow(0 0 1.5px var(--ink-border)) drop-shadow(8px 8px 0 var(--ink-shadow))`) di `src/index.css`.
   - **Commit Target**: `fix(hero): restore natural skin tones and add crisp white sticker outline to hero cutout (T-33)`
+
+- [x] **T-34: Perapian Outline Stiker Putih Halus & Restorasi Shadow Hitam Neobrutalism Murni**
+  - **Persona**: Frontend Design Engineer.
+  - **Scope**: Menghapus tumpukan `drop-shadow` ganda yang memperhalus bayangan agar kembali ke `drop-shadow(8px 8px 0 var(--ink-shadow))` tajam di `src/index.css`, serta membangun ulang `public/images/zaky-manga-hero.webp` (`417x800`, `35,9 KB`, `?v=3`) menggunakan separable Gaussian contour smoothing + outline putih solid seragam yang diverifikasi langsung di atas latar gelap/vermilion.
+  - **Commit Target**: `fix(hero): smooth white sticker outline and restore pure sharp neobrutalism shadow (T-34)`

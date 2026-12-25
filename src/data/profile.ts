@@ -42,9 +42,9 @@ export const PROFILE = {
     alt: "Portrait of Ahmad Zaky Humami",
   },
   heroCutout: {
-    src: "/images/zaky-manga-hero.webp?v=2",
-    width: 372,
-    height: 769,
+    src: "/images/zaky-manga-hero.webp?v=3",
+    width: 417,
+    height: 800,
     alt: "Editorial sticker cutout portrait of Ahmad Zaky Humami in graduation stole",
   },
   cvUrl: "/images/CV_AhmadZakyHumami.pdf",
