@@ -123,6 +123,99 @@
 }
 
 /* Editorial Manga Panels & Screentone Micro-Texture */
+.manga-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--ink-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ink-hairline) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.manga-checker-bar {
+  height: 20px;
+  background-image:
+    linear-gradient(45deg, var(--accent-vermilion) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--accent-vermilion) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--accent-vermilion) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--accent-vermilion) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-color: var(--surface-paper);
+  border-top: 2px solid var(--ink-border);
+  border-bottom: 2px solid var(--ink-border);
+}
+
+@keyframes mangaMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.manga-marquee {
+  overflow: hidden;
+  border-top: 2px solid var(--ink-border);
+  border-bottom: 2px solid var(--ink-border);
+  background-color: var(--ink-primary);
+  color: var(--surface-paper);
+}
+
+.manga-marquee-vermilion {
+  overflow: hidden;
+  border-top: 2px solid var(--ink-border);
+  border-bottom: 2px solid var(--ink-border);
+  background-color: var(--accent-vermilion);
+  color: #ffffff;
+}
+
+.manga-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mangaMarquee 24s linear infinite;
+  will-change: transform;
+}
+
+.manga-marquee:hover .manga-marquee-track,
+.manga-marquee-vermilion:hover .manga-marquee-track {
+  animation-play-state: paused;
+}
+
+.figma-frame {
+  position: relative;
+  border: 2px dashed var(--accent-vermilion);
+}
+
+.figma-handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background-color: var(--surface-panel);
+  border: 2px solid var(--accent-vermilion);
+}
+
+.coverflow-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.coverflow-card {
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease,
+    filter 420ms ease,
+    box-shadow 360ms ease;
+  will-change: transform, opacity;
+}
+
+.manga-cutout-shadow {
+  filter: drop-shadow(8px 8px 0 var(--ink-shadow));
+}
+
+.folder-tab-btn {
+  clip-path: polygon(0 100%, 8px 0, calc(100% - 8px) 0, 100% 100%);
+}
+
 .manga-panel {
   background-color: var(--surface-panel);
   border: 2px solid var(--ink-border);
