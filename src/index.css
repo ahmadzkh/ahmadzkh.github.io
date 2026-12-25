@@ -209,7 +209,7 @@
 }
 
 .manga-cutout-shadow {
-  filter: drop-shadow(8px 8px 0 var(--ink-shadow));
+  filter: drop-shadow(0 0 1.5px var(--ink-border)) drop-shadow(8px 8px 0 var(--ink-shadow));
 }
 
 .folder-tab-btn {

@@ -235,3 +235,8 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
   - **Persona**: QA Verification Specialist.
   - **Scope**: Sinkronisasi `docs/10-product/prd.md` dan `docs/40-interfaces/frontend/ui-spec.md`, audit nol *em-dash*, `npm run lint`, `npm run build`, uji live Desktop `1440x900` + Mobile `390x844`, dan push `main` untuk auto-deploy GitHub Pages.
   - **Commit Target**: `chore(qa): update docs, verify kinetic desktop/mobile runtime, and finalize release (T-32)`
+
+- [x] **T-33: Pemulihan Warna Kulit Natural & Outline Stiker Putih pada Cutout Hero**
+  - **Persona**: Frontend Design Engineer.
+  - **Scope**: Membangun ulang `public/images/zaky-manga-hero.webp` (`372x769`, `32,6 KB`) dari foto asli `_raw_assets/` dengan warna kulit dan pakaian natural (tanpa desaturasi), menambahkan outline stiker putih `#FFFFFF` anti-aliased (`8px` source radius), serta mempertahankan bayangan tajam hitam (`drop-shadow(0 0 1.5px var(--ink-border)) drop-shadow(8px 8px 0 var(--ink-shadow))`) di `src/index.css`.
+  - **Commit Target**: `fix(hero): restore natural skin tones and add crisp white sticker outline to hero cutout (T-33)`
