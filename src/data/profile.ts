@@ -36,10 +36,16 @@ export const PROFILE = {
   brandMark: "AZH",
   fullName: "Ahmad Zaky Humami",
   photo: {
-    src: "/images/profile-zaky.webp?v=3",
+    src: "/images/profile-zaky.webp?v=4",
     width: 600,
     height: 600,
     alt: "Portrait of Ahmad Zaky Humami",
+  },
+  heroCutout: {
+    src: "/images/zaky-manga-hero.webp",
+    width: 356,
+    height: 753,
+    alt: "Stylized manga portrait of Ahmad Zaky Humami in graduation stole",
   },
   cvUrl: "/images/CV_AhmadZakyHumami.pdf",
   contact: {
@@ -58,8 +64,8 @@ export const PROFILE = {
   },
   hero: {
     headline: {
-      en: "ENGINEERING ENTERPRISE WEB SYSTEMS & APPLIED ML TOOLS.",
-      id: "REKAYASA SISTEM WEB ENTERPRISE & INSTRUMEN ML TERAPAN.",
+      en: "PORTFOLIO",
+      id: "PORTOFOLIO",
     },
     supportCopy: {
       en: "Software Developer Intern at PT Grahabuana Cikarang (Jababeka Group) and Course Instructor at LepKom Universitas Gunadarma. Building transactional Laravel/TypeScript systems and decision-support models.",

@@ -5,7 +5,7 @@ export interface VisualCertificate {
   readonly title: LocalizedText;
   readonly issuer: string;
   readonly year: string;
-  readonly category: "cloud" | "programming" | "competition";
+  readonly category: "cloud" | "programming" | "competition" | "ml";
   readonly src: string;
   readonly width: number;
   readonly height: number;
@@ -75,12 +75,12 @@ export const COMPETENCY_RECORDS: readonly CompetencyRecord[] = [
     },
     issuer: "Dicoding Indonesia x DBS Foundation",
     period: {
-      en: "Feb 2025 - Jun 2025",
-      id: "Feb 2025 - Jun 2025",
+      en: "Feb 2025 - Jul 2025",
+      id: "Feb 2025 - Jul 2025",
     },
     detail: {
-      en: "Intensive Information Technology & Machine Learning cohort covering data processing, supervised modeling, and production capstone engineering.",
-      id: "Pelatihan intensif Teknologi Informasi dan Machine Learning mencakup pemrosesan data, pemodelan terawasi, dan rekayasa proyek capstone.",
+      en: "Intensive Machine Learning Engineer graduate cohort covering data processing, supervised modeling, soft skills, and the HAJAR capstone engineering project.",
+      id: "Lulusan pelatihan intensif Machine Learning Engineer mencakup pemrosesan data, pemodelan terawasi, keterampilan profesional, dan proyek capstone HAJAR.",
     },
   },
   {
@@ -92,8 +92,8 @@ export const COMPETENCY_RECORDS: readonly CompetencyRecord[] = [
     },
     issuer: "Pemerintah Kota Bekasi",
     period: {
-      en: "2021",
-      id: "2021",
+      en: "Aug 2021",
+      id: "Agu 2021",
     },
     detail: {
       en: "First place award in the Software Engineering division for functional full-stack web application delivery.",
@@ -103,9 +103,35 @@ export const COMPETENCY_RECORDS: readonly CompetencyRecord[] = [
 ] as const;
 
 /**
- * Selected verifiable certificates rendered with lightweight .webp previews and Lightbox zoom.
+ * Verified visual certificates rendered inside the 3D Coverflow Carousel with Lightbox zoom.
  */
 export const VISUAL_CERTIFICATES: readonly VisualCertificate[] = [
+  {
+    id: "coding-camp-dbs-2025",
+    title: {
+      en: "Coding Camp 2025: Machine Learning Engineer",
+      id: "Coding Camp 2025: Machine Learning Engineer",
+    },
+    issuer: "Dicoding x DBS Foundation",
+    year: "2025",
+    category: "ml",
+    src: "/images/certificates/coding-camp-dbs-2025.webp",
+    width: 1280,
+    height: 905,
+  },
+  {
+    id: "lomba-digital-siswa-2021",
+    title: {
+      en: "Lomba Digital Siswa 2021 Award Certificate",
+      id: "Sertifikat Penghargaan Lomba Digital Siswa 2021",
+    },
+    issuer: "STMIK Bani Saleh · Bekasi",
+    year: "2021",
+    category: "competition",
+    src: "/images/certificates/lomba-digital-siswa-2021.webp",
+    width: 1280,
+    height: 917,
+  },
   {
     id: "hackathon-bpk",
     title: {
