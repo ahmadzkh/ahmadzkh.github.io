@@ -1,19 +1,69 @@
+import { useEffect, useRef } from "react";
+import { FIELD_PHOTO_STACK } from "../data/moments";
 import { PROFILE } from "../data/profile";
 import type { Lang } from "../data/types";
 import type { UiCopy } from "../data/uiCopy";
-import { RevealPanel } from "./RevealPanel";
+import { gsap, prefersReducedMotion } from "../lib/motion";
+import type { LightboxSession } from "./InteractiveLightbox";
 
 interface ExperienceAndStackProps {
   lang: Lang;
   copy: UiCopy;
+  onOpenLightbox: (session: LightboxSession) => void;
 }
 
-export function ExperienceAndStack({ lang, copy }: ExperienceAndStackProps) {
+export function ExperienceAndStack({ lang, copy, onOpenLightbox }: ExperienceAndStackProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".exp-item-anim",
+        { x: -20, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 72%",
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".field-photo-card",
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: ".field-photo-grid",
+            start: "top 80%",
+            once: true,
+          },
+        }
+      );
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="experience"
+      ref={sectionRef}
       aria-labelledby="experience-heading"
-      className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
+      className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20"
     >
       <div className="border-b-2 border-[var(--ink-border)] pb-5">
         <h2
@@ -26,7 +76,7 @@ export function ExperienceAndStack({ lang, copy }: ExperienceAndStackProps) {
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
         {/* Left 7 Columns: Work Timeline & Education */}
-        <RevealPanel className="min-w-0 space-y-10 lg:col-span-7">
+        <div className="min-w-0 space-y-10 lg:col-span-7">
           <div>
             <h3 className="font-mono text-sm font-bold uppercase tracking-wider text-[var(--ink-muted)]">
               {copy.experience.workHeading}
@@ -34,7 +84,7 @@ export function ExperienceAndStack({ lang, copy }: ExperienceAndStackProps) {
 
             <ol className="mt-5 divide-y-2 divide-[var(--ink-border)] border-t-2 border-b-2 border-[var(--ink-border)]">
               {PROFILE.experiences.map((exp) => (
-                <li key={exp.id} className="space-y-3 py-6">
+                <li key={exp.id} className="exp-item-anim space-y-3 py-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <h4 className="text-lg font-extrabold text-[var(--ink-primary)]">
@@ -92,7 +142,7 @@ export function ExperienceAndStack({ lang, copy }: ExperienceAndStackProps) {
               {copy.experience.eduHeading}
             </h3>
 
-            <div className="mt-4 divide-y border-t-2 border-b-2 border-[var(--ink-border)] divide-[var(--ink-hairline)]">
+            <div className="mt-4 divide-y divide-[var(--ink-hairline)] border-t-2 border-b-2 border-[var(--ink-border)]">
               {PROFILE.education.map((edu) => (
                 <div key={edu.id} className="space-y-1.5 py-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -113,17 +163,51 @@ export function ExperienceAndStack({ lang, copy }: ExperienceAndStackProps) {
               ))}
             </div>
           </div>
-        </RevealPanel>
+        </div>
 
-        {/* Right 5 Columns: Profile Note & Structured Capability Matrix */}
-        <RevealPanel delayMs={120} className="min-w-0 lg:col-span-5">
-          <aside className="manga-panel divide-y-2 divide-[var(--ink-border)]">
-            <div className="bg-[var(--surface-subtle)] p-6">
-              <p className="text-base leading-relaxed text-[var(--ink-primary)]">
-                {PROFILE.about.bio[lang]}
-              </p>
+        {/* Right 5 Columns: Field Photo Stack + Capability Matrix */}
+        <div className="min-w-0 space-y-6 lg:col-span-5">
+          <div className="manga-panel overflow-hidden p-5">
+            <div className="flex items-baseline justify-between gap-2 pb-3">
+              <h3 className="font-mono text-xs font-extrabold uppercase tracking-wider text-[var(--accent-vermilion)]">
+                {copy.experience.photosHeading}
+              </h3>
+              <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                {copy.experience.photosHint}
+              </span>
             </div>
 
+            <div className="field-photo-grid grid grid-cols-2 gap-3">
+              {FIELD_PHOTO_STACK.map((photo, idx) => (
+                <button
+                  key={photo.id}
+                  type="button"
+                  onClick={() =>
+                    onOpenLightbox({
+                      title: copy.experience.photosHeading,
+                      slides: FIELD_PHOTO_STACK,
+                      initialIndex: idx,
+                    })
+                  }
+                  className={`field-photo-card group relative aspect-[4/3] overflow-hidden border-2 border-[var(--ink-border)] bg-[var(--surface-subtle)] shadow-[3px_3px_0_var(--ink-shadow)] transition-transform duration-300 hover:z-10 hover:scale-[1.04] ${
+                    idx % 2 === 0 ? "-rotate-1 hover:rotate-0" : "rotate-1 hover:rotate-0"
+                  }`}
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt[lang]}
+                    width={photo.width}
+                    height={photo.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <aside className="manga-panel divide-y-2 divide-[var(--ink-border)]">
             <div className="p-6">
               <h3 className="font-mono text-sm font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                 {copy.experience.stackHeading}
@@ -157,7 +241,7 @@ export function ExperienceAndStack({ lang, copy }: ExperienceAndStackProps) {
               </ul>
             </div>
           </aside>
-        </RevealPanel>
+        </div>
       </div>
     </section>
   );

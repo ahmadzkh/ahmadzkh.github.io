@@ -1,14 +1,21 @@
 import { useCallback, useEffect, useState } from "react";
+import { AboutLanyard } from "./components/AboutLanyard";
+import { AchievementStrip } from "./components/AchievementStrip";
 import { ContactFooter } from "./components/ContactFooter";
 import { CredentialsLedger } from "./components/CredentialsLedger";
 import { ExperienceAndStack } from "./components/ExperienceAndStack";
 import { HeroSpread } from "./components/HeroSpread";
 import { InteractiveLightbox, type LightboxSession } from "./components/InteractiveLightbox";
+import { MomentsGallery } from "./components/MomentsGallery";
 import { Navbar } from "./components/Navbar";
+import { ProjectDetailModal } from "./components/ProjectDetailModal";
 import { ProjectShowcase } from "./components/ProjectShowcase";
 import { SakugaPreloader } from "./components/SakugaPreloader";
+import { TableOfContents } from "./components/TableOfContents";
+import type { PortfolioProject } from "./data/projects";
 import type { Lang } from "./data/types";
 import { UI_COPY } from "./data/uiCopy";
+import { initSmoothScroll, ScrollTrigger } from "./lib/motion";
 
 function getInitialTheme(): "light" | "dark" {
   if (typeof document !== "undefined" && document.documentElement.classList.contains("dark")) {
@@ -31,11 +38,18 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(getInitialLang);
   const [theme, setTheme] = useState<"light" | "dark">(getInitialTheme);
   const [lightboxSession, setLightboxSession] = useState<LightboxSession | null>(null);
+  const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null);
   const [preloaderDone, setPreloaderDone] = useState(false);
 
   const copy = UI_COPY[lang];
+
   const handlePreloaderFinish = useCallback(() => {
     setPreloaderDone(true);
+    window.setTimeout(() => ScrollTrigger.refresh(), 120);
+  }, []);
+
+  useEffect(() => {
+    return initSmoothScroll();
   }, []);
 
   useEffect(() => {
@@ -45,6 +59,8 @@ export default function App() {
     } catch {
       // Ignore restricted storage contexts.
     }
+    const t = window.setTimeout(() => ScrollTrigger.refresh(), 80);
+    return () => window.clearTimeout(t);
   }, [lang]);
 
   useEffect(() => {
@@ -52,7 +68,7 @@ export default function App() {
     try {
       localStorage.setItem("azh-theme", theme);
     } catch {
-      // Ignore restricted storage contexts
+      // Ignore restricted storage contexts.
     }
   }, [theme]);
 
@@ -70,19 +86,42 @@ export default function App() {
 
       <main id="main-content">
         <HeroSpread lang={lang} copy={copy} ready={preloaderDone} />
-        <ProjectShowcase
+        <AchievementStrip
           lang={lang}
           copy={copy}
           onOpenLightbox={(session) => setLightboxSession(session)}
         />
-        <ExperienceAndStack lang={lang} copy={copy} />
+        <AboutLanyard lang={lang} copy={copy} />
+        <TableOfContents copy={copy} />
+        <ProjectShowcase
+          lang={lang}
+          copy={copy}
+          onOpenDetail={(project) => setActiveProject(project)}
+        />
+        <ExperienceAndStack
+          lang={lang}
+          copy={copy}
+          onOpenLightbox={(session) => setLightboxSession(session)}
+        />
         <CredentialsLedger
+          lang={lang}
+          copy={copy}
+          onOpenLightbox={(session) => setLightboxSession(session)}
+        />
+        <MomentsGallery
           lang={lang}
           copy={copy}
           onOpenLightbox={(session) => setLightboxSession(session)}
         />
         <ContactFooter lang={lang} copy={copy} />
       </main>
+
+      <ProjectDetailModal
+        project={activeProject}
+        lang={lang}
+        copy={copy}
+        onClose={() => setActiveProject(null)}
+      />
 
       <InteractiveLightbox
         session={lightboxSession}

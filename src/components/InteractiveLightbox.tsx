@@ -4,6 +4,7 @@ import type { ProjectSlide } from "../data/projects";
 import type { Lang, LocalizedText } from "../data/types";
 import type { UiCopy } from "../data/uiCopy";
 import { CompanyWatermark } from "./CompanyWatermark";
+import { lockScroll, unlockScroll } from "../lib/motion";
 
 export interface LightboxSession {
   readonly title: string;
@@ -63,8 +64,7 @@ export function InteractiveLightbox({
   useEffect(() => {
     if (!session) return;
     const prevFocused = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    lockScroll();
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -107,7 +107,7 @@ export function InteractiveLightbox({
     document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("blur", onBlur);
       window.removeEventListener("focus", onFocus);
