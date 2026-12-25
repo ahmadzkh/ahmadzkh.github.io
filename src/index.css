@@ -213,7 +213,33 @@
 }
 
 .folder-tab-btn {
-  clip-path: polygon(0 100%, 8px 0, calc(100% - 8px) 0, 100% 100%);
+  position: relative;
+  background-color: var(--ink-border);
+  clip-path: polygon(0 100%, 10px 0, calc(100% - 10px) 0, 100% 100%);
+  cursor: pointer;
+}
+
+.folder-tab-btn::before {
+  content: "";
+  position: absolute;
+  inset: 2px 2.1px;
+  z-index: 0;
+  background-color: var(--surface-subtle);
+  clip-path: polygon(0 100%, 9.1px 0, calc(100% - 9.1px) 0, 100% 100%);
+  transition: background-color 200ms ease;
+}
+
+.folder-tab-btn:hover::before {
+  background-color: var(--surface-panel);
+}
+
+.folder-tab-btn[aria-selected="true"]::before {
+  background-color: var(--accent-vermilion);
+}
+
+.folder-tab-btn > * {
+  position: relative;
+  z-index: 1;
 }
 
 .manga-panel {

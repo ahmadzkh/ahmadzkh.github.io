@@ -95,10 +95,8 @@ export function ProjectShowcase({ lang, copy, onOpenDetail }: ProjectShowcasePro
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(tab.value)}
-                className={`folder-tab-btn inline-flex min-h-11 items-center gap-2 border-x-2 border-t-2 border-[var(--ink-border)] px-5 py-2 font-mono text-xs font-extrabold transition-all duration-200 sm:text-sm ${
-                  active
-                    ? "bg-[var(--accent-vermilion)] text-white shadow-[0_-2px_0_var(--ink-border)]"
-                    : "bg-[var(--surface-subtle)] text-[var(--ink-primary)] hover:bg-[var(--surface-panel)]"
+                className={`folder-tab-btn inline-flex min-h-11 items-center gap-2 px-6 py-2 font-mono text-xs font-extrabold transition-colors duration-200 sm:text-sm ${
+                  active ? "text-white" : "text-[var(--ink-primary)]"
                 }`}
               >
                 <span className="opacity-75">{tab.num}</span>

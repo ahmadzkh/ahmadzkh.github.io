@@ -250,3 +250,8 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
   - **Persona**: Frontend Developer.
   - **Scope**: Mengatur `cover` dan slide `01` `juara-1-bekasi` di `src/data/moments.ts` ke `lomba-digital-team-stadium.webp`, slide `02` ke `lomba-digital-winners-group.webp`, dan slide `03` ke `lomba-digital-trophy.webp`.
   - **Commit Target**: `chore(moments): reorder Bekasi Mayor Trophy cover and gallery slides (T-35)`
+
+- [x] **T-36: Perbaikan Border 4-Sisi Utuh pada Folder Tab Trapesium Proyek**
+  - **Persona**: Frontend Design Engineer.
+  - **Scope**: Mengganti `border-x-2 border-t-2` yang terpotong oleh `clip-path` dengan teknik layered polygon (`var(--ink-border)` luar + pseudo-element `::before` dalam sejajar) di `src/index.css` dan `src/components/ProjectShowcase.tsx` agar seluruh 4 sisi trapesium utuh dan konsisten.
+  - **Commit Target**: `fix(ui): render unbroken 4-sided borders on trapezoid folder tabs (T-36)`
