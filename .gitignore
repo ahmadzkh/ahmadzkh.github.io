@@ -2,5 +2,8 @@ node_modules/
 dist/
 .vscode/
 _old/
+_raw_assets/
+.playwright/
+docs/.obsidian/
 *.log
 .hermes-tmp*/
