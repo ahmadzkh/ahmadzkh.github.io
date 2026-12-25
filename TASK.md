@@ -255,3 +255,8 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
   - **Persona**: Frontend Design Engineer.
   - **Scope**: Mengganti `border-x-2 border-t-2` yang terpotong oleh `clip-path` dengan teknik layered polygon (`var(--ink-border)` luar + pseudo-element `::before` dalam sejajar) di `src/index.css` dan `src/components/ProjectShowcase.tsx` agar seluruh 4 sisi trapesium utuh dan konsisten.
   - **Commit Target**: `fix(ui): render unbroken 4-sided borders on trapezoid folder tabs (T-36)`
+
+- [x] **T-37: Scroll-Wheel Scrubbing pada Carousel Sertifikat 3D & Penyederhanaan Judul**
+  - **Persona**: Frontend Design Engineer.
+  - **Scope**: Menghapus teks `(Carousel 3D)` / `(3D Carousel)` di `src/data/uiCopy.ts`, mengganti `overflow-hidden` menjadi `overflow-x-clip` pada `#credentials`, dan mengintegrasikan GSAP `ScrollTrigger` pinning pada desktop (`>=1024px`) di `src/components/CredentialsLedger.tsx` agar scroll wheel otomatis memutar sertifikat `01 / 06` sampai `06 / 06` sembari menyinkronkan tombol Prev/Next, klik kartu samping, keyboard, dan swipe sentuh mobile.
+  - **Commit Target**: `feat(credentials): scrub 3D certificate coverflow on scroll and clean heading (T-37)`

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Award, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import {
   COMPETENCY_RECORDS,
@@ -8,6 +8,7 @@ import {
 } from "../data/credentials";
 import type { Lang } from "../data/types";
 import type { UiCopy } from "../data/uiCopy";
+import { gsap, prefersReducedMotion, ScrollTrigger, scrollToTarget } from "../lib/motion";
 import type { LightboxSession } from "./InteractiveLightbox";
 
 interface CredentialsLedgerProps {
@@ -19,9 +20,63 @@ interface CredentialsLedgerProps {
 export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLedgerProps) {
   const [activeIdx, setActiveIdx] = useState(0);
   const total = VISUAL_CERTIFICATES.length;
+  const certPinRef = useRef<HTMLDivElement>(null);
+  const pinTriggerRef = useRef<ReturnType<typeof ScrollTrigger.create> | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
 
-  const prevCert = () => setActiveIdx((cur) => (cur - 1 + total) % total);
-  const nextCert = () => setActiveIdx((cur) => (cur + 1) % total);
+  useEffect(() => {
+    const pinEl = certPinRef.current;
+    if (!pinEl || prefersReducedMotion()) return;
+
+    const mm = gsap.matchMedia();
+    const ctx = gsap.context(() => {
+      mm.add("(min-width: 1024px)", () => {
+        const st = ScrollTrigger.create({
+          trigger: pinEl,
+          start: "top top+=56",
+          end: () => `+=${Math.max(1100, (total - 1) * 260)}`,
+          pin: true,
+          scrub: 0.4,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const idx = Math.min(total - 1, Math.max(0, Math.round(self.progress * (total - 1))));
+            setActiveIdx(idx);
+          },
+        });
+        pinTriggerRef.current = st;
+
+        return () => {
+          pinTriggerRef.current = null;
+          st.kill();
+        };
+      });
+    }, pinEl);
+
+    return () => {
+      pinTriggerRef.current = null;
+      mm.revert();
+      ctx.revert();
+    };
+  }, [total]);
+
+  const goToIndex = useCallback(
+    (targetIdx: number) => {
+      const wrapped = ((targetIdx % total) + total) % total;
+      const st = pinTriggerRef.current;
+      if (st && total > 1) {
+        const progress = wrapped / (total - 1);
+        const targetY = st.start + progress * (st.end - st.start);
+        scrollToTarget(targetY);
+      } else {
+        setActiveIdx(wrapped);
+      }
+    },
+    [total]
+  );
+
+  const prevCert = () => goToIndex(activeIdx - 1);
+  const nextCert = () => goToIndex(activeIdx + 1);
 
   const openCertificate = (cert: VisualCertificate) => {
     const idx = VISUAL_CERTIFICATES.findIndex((c) => c.id === cert.id);
@@ -49,6 +104,22 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
     return diff;
   };
 
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const startX = touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (startX === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? startX;
+    const delta = endX - startX;
+    if (Math.abs(delta) >= 40) {
+      if (delta < 0) nextCert();
+      else prevCert();
+    }
+  };
+
   const marqueeRepeat = Array.from({ length: 8 });
   const activeCert = VISUAL_CERTIFICATES[activeIdx] ?? VISUAL_CERTIFICATES[0];
 
@@ -56,7 +127,7 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
     <section
       id="credentials"
       aria-labelledby="credentials-heading"
-      className="relative overflow-hidden border-t-2 border-b-2 border-[var(--ink-border)] bg-[var(--surface-subtle)] pb-14 sm:pb-20"
+      className="relative overflow-x-clip border-t-2 border-b-2 border-[var(--ink-border)] bg-[var(--surface-subtle)] pb-14 sm:pb-20"
     >
       <div className="manga-marquee-vermilion py-2.5" aria-hidden="true">
         <div className="manga-marquee-track font-mono text-xs font-extrabold uppercase tracking-widest sm:text-sm">
@@ -117,8 +188,11 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
           </div>
         </div>
 
-        {/* Block 2: 3D Perspective Coverflow Carousel of 6 Verified Certificates */}
-        <div className="mt-14 space-y-5">
+        {/* Block 2: Scroll-Scrubbed 3D Perspective Coverflow of 6 Verified Certificates */}
+        <div
+          ref={certPinRef}
+          className="mt-14 space-y-5 lg:flex lg:min-h-[84dvh] lg:flex-col lg:justify-center lg:py-6"
+        >
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h3 className="font-mono text-sm font-bold uppercase tracking-wider text-[var(--ink-muted)]">
@@ -139,6 +213,8 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
               if (e.key === "ArrowLeft") prevCert();
               if (e.key === "ArrowRight") nextCert();
             }}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
             aria-label={copy.credentials.visualsHeading}
             className="coverflow-stage relative mx-auto flex h-[270px] w-full items-center justify-center overflow-hidden sm:h-[360px] md:h-[400px]"
           >
@@ -157,7 +233,7 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
                 <button
                   key={cert.id}
                   type="button"
-                  onClick={() => (isActive ? openCertificate(cert) : setActiveIdx(idx))}
+                  onClick={() => (isActive ? openCertificate(cert) : goToIndex(idx))}
                   aria-label={
                     isActive
                       ? `${copy.credentials.inspectCert}: ${cert.title[lang]}`
@@ -198,7 +274,7 @@ export function CredentialsLedger({ lang, copy, onOpenLightbox }: CredentialsLed
           </div>
 
           {/* Carousel Info & Controls */}
-          <div className="mx-auto flex max-w-2xl flex-col items-center gap-4">
+          <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4">
             <div className="text-center">
               <p className="text-base font-extrabold text-[var(--ink-primary)] sm:text-lg">
                 {activeCert.title[lang]}
