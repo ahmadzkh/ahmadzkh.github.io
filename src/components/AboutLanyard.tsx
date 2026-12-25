@@ -219,7 +219,7 @@ export function AboutLanyard({ lang, copy }: AboutLanyardProps) {
               </div>
             </div>
 
-            <div className="about-bento-card manga-panel flex flex-col justify-between gap-3 bg-[var(--ink-primary)] p-5 text-[var(--surface-paper)]">
+            <div className="about-bento-card flex flex-col justify-between gap-3 border-2 border-[var(--ink-border)] bg-[var(--ink-primary)] p-5 text-[var(--surface-paper)] shadow-[4px_4px_0_var(--ink-shadow)]">
               <div className="flex items-center gap-2 text-[var(--accent-vermilion)]">
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <h3 className="font-mono text-xs font-extrabold uppercase tracking-wider">

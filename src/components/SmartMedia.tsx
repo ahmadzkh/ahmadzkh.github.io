@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { CompanyWatermark } from "./CompanyWatermark";
 
@@ -32,6 +32,14 @@ export function SmartMedia({
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src, attempt]);
 
   const isProtected = Boolean(protectedWatermark);
 
@@ -78,6 +86,7 @@ export function SmartMedia({
       ) : (
         <>
           <img
+            ref={imgRef}
             key={`${src}-${attempt}`}
             src={src}
             alt={alt}

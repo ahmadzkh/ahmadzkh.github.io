@@ -194,76 +194,44 @@ Status tracker for the **Sumi-Ink Manga Editorial + Sakuga VFX** rebuild. Execut
     - *Green*: Showcase menampilkan 6 proyek publik bersih (`3` Featured + `3` Selected), nol aset yatim di `public/images/`, dan `npm run lint && npm run build` lolos `exit code 0`.
   - **Commit Target**: `chore(projects): temporarily drop BudgetControl showcase and orphan assets (T-24)`
 
-## Upgrade Motion V2
+## Upgrade Motion V2 (Kinetic Single-Page)
 
 - [x] **T-25: Buka aturan desain**
   - **Persona**: Design Engineer.
-  - **Scope**: Selaraskan DESIGN.md dan AGENTS.md dengan Motion 5, stack baru, tipografi, dan pengecualian OG .jpg; daftarkan T-26 sampai T-36.
-  - **Agentic-TDD**: Red: aturan Sakuga lama bertentangan dengan plan. Green: dokumen aturan konsisten, lint dan build lolos.
+  - **Scope**: Selaraskan DESIGN.md dan AGENTS.md dengan Motion 5, stack baru, tipografi, dan pengecualian OG .jpg.
   - **Commit Target**: `docs(design): allow motion v2 stack (T-25)`
 
 - [x] **T-26: Perbaiki bug dasar**
   - **Persona**: Frontend Developer.
   - **Scope**: Perbaiki clipping screenshot, animasi tutup drawer, persistensi bahasa, tema sistem, Retry lokal, tabel Progate mobile, dan CI.
-  - **Agentic-TDD**: Red: screenshot terpotong dan drawer tutup tanpa transisi. Green: viewport 360, 1024, 1366, 1920 benar; lint dan build lolos.
   - **Commit Target**: `fix(ui): repair media, drawer, preferences, and mobile ledger (T-26)`
 
-- [ ] **T-27: Ganti gambar showcase**
+- [x] **T-27: Pipeline Aset WebP, Blur Sensitif, Sertifikat Baru, & Manga Cutout**
+  - **Persona**: Performance Benchmarker & Security Hardening Engineer.
+  - **Scope**: Konversi PNG/JPG/HEIC & halaman 1 PDF Coding Camp 2025 ke `.webp` (`2,14 MB` total dari `70,71 MB`), perbaikan pencahayaan `DIGITAL SISWA 1.jpg`, blur papan tulis LepKom (IP/password), NPM sidang skripsi, serial/TTD sertifikat, crop panel `People` Coding Camp, serta cutout transparan Sumi-Ink Manga `zaky-manga-hero.webp` (`CLASS OF 2026`).
+  - **Commit Target**: `perf(assets): process manga cutout, blur sensitive areas, convert curated photos and certs to webp (T-27)`
+
+- [x] **T-28: Fondasi Motion (`gsap` + `lenis`) & Utilitas CSS Kinetik**
   - **Persona**: Frontend Developer.
-  - **Scope**: Tambah slide nyata 16:10 dalam dua ukuran WebP, BrowserFrame, caption EN/ID, srcSet, dan sizes. Layar terlindung memerlukan materi demo pemilik.
-  - **Agentic-TDD**: Red: tiap proyek hanya punya satu slide. Green: galeri multi-slide tanpa data pribadi, dimensi dan ukuran aset sesuai plan.
-  - **Commit Target**: `feat(projects): expand real showcase galleries (T-27)`
+  - **Scope**: Pasang `gsap` dan `lenis`, bangun `src/lib/motion.ts` dengan ref-counted `lockScroll`/`unlockScroll` & `scrollToTarget`, serta tambahkan Utilitas `.manga-grid-bg`, `.manga-checker-bar`, `.manga-marquee`, `.figma-frame`, dan `.coverflow-stage` di `src/index.css`.
+  - **Commit Target**: `feat(motion): install gsap and lenis with unified scroll lock and kinetic utilities (T-28)`
 
-- [ ] **T-28: Tipografi dan token**
+- [x] **T-29: Kontrak Data Bilingual (`Business Understanding`, Achievements, Moments, & 6 Sertifikat)**
+  - **Persona**: TypeScript Domain Architect.
+  - **Scope**: Perbarui `projects.ts` (tambah `role`, `businessUnderstanding`, `architectureNotes`), `credentials.ts` (6 sertifikat `.webp` terverifikasi + periode resmi Coding Camp `Feb 2025 - Jul 2025`), buat `moments.ts` (`HERO_COLLAGE_IMAGES`, `ACHIEVEMENTS`, `FIELD_PHOTO_STACK`, `MOMENTS_GALLERY`), perbarui `profile.ts` dan `uiCopy.ts` tanpa tautan Live Preview/GitHub pada kartu proyek.
+  - **Commit Target**: `feat(data): add business understanding case studies, achievements, moments, and 6 visual certs (T-29)`
+
+- [x] **T-30: Preloader Terminal Sekali-per-Sesi, Navbar Progres, Hero Manga Collage, & Achievement Strip**
   - **Persona**: Design Engineer.
-  - **Scope**: Font lokal variable, tiga level panel, token gerak dan bayangan, tanpa Google Fonts.
-  - **Agentic-TDD**: Red: font eksternal render-blocking. Green: font lokal, CLS di bawah 0,05, lint dan build lolos.
-  - **Commit Target**: `style(design): establish editorial typography and panel hierarchy (T-28)`
+  - **Scope**: Upgrade `SakugaPreloader.tsx` (once-per-session, counter + terminal + cursor swarm), `Navbar.tsx` (floating pill + scroll % + active section), `HeroSpread.tsx` (cutout manga + ScrollTrigger pinned collage expansion desktop), dan buat `AchievementStrip.tsx` (pinned horizontal track desktop + snap strip mobile).
+  - **Commit Target**: `feat(hero): build kinetic preloader, floating progress navbar, manga hero collage, and achievement strip (T-30)`
 
-- [ ] **T-29: Fondasi motion**
-  - **Persona**: Frontend Developer.
-  - **Scope**: GSAP, ScrollTrigger, SplitText, Lenis, View Transitions, dan scroll lock konsisten.
-  - **Agentic-TDD**: Red: scroll lock tersebar. Green: reduced motion dan navigasi anchor tetap bekerja.
-  - **Commit Target**: `feat(motion): add shared scroll and transition foundation (T-29)`
+- [x] **T-31: About Lanyard, Folder TOC, Project Detail Modal, 3D Coverflow, Moments Gallery, & WIB Footer**
+  - **Persona**: Design Engineer & Frontend Developer.
+  - **Scope**: Buat `AboutLanyard.tsx`, `TableOfContents.tsx`, `ProjectDetailModal.tsx`, `MomentsGallery.tsx`; upgrade `ProjectShowcase.tsx` (folder tabs + tanpa tombol Live Preview/GitHub), `ExperienceAndStack.tsx` (field photo stack), `CredentialsLedger.tsx` (3D perspective coverflow 6 sertifikat), `InteractiveLightbox.tsx` (scroll lock terpusat), `ContactFooter.tsx` (marquee + WIB clock), dan rakit di `App.tsx`.
+  - **Commit Target**: `feat(sections): add lanyard about panel, folder TOC, case-study detail modal, and 3D certificate coverflow (T-31)`
 
-- [ ] **T-30: Ganti Sakuga**
-  - **Persona**: Frontend Developer.
-  - **Scope**: MangaButton, FilterTabs, Tooltip, Toast, hapus Sakuga, transisi filter.
-  - **Agentic-TDD**: Red: bundle Sakuga masih dimuat. Green: kontrol keyboard dan filter bekerja, bundle turun.
-  - **Commit Target**: `refactor(ui): replace sakuga controls with local primitives (T-30)`
-
-- [ ] **T-31: Intro dan hero**
-  - **Persona**: Design Engineer.
-  - **Scope**: Intro sekali per sesi maksimal 900ms, hero tiga panel, animasi headline, marquee stack.
-  - **Agentic-TDD**: Red: preloader berulang setiap refresh. Green: reduced motion langsung tampil dan konten selalu tersedia.
-  - **Commit Target**: `feat(hero): choreograph manga intro and hero spread (T-31)`
-
-- [ ] **T-32: Showcase tumpukan halaman**
-  - **Persona**: Design Engineer.
-  - **Scope**: Sticky stack kondisional, wipe media, kursor Lihat, rotasi slide karya pendukung.
-  - **Agentic-TDD**: Red: kartu masih reveal seragam. Green: stack aktif pada layar cukup tinggi dan mati pada layar pendek.
-  - **Commit Target**: `feat(projects): stack featured manga spreads (T-32)`
-
-- [ ] **T-33: Lightbox dan studi kasus**
-  - **Persona**: Frontend Developer.
-  - **Scope**: Dialog lazy, fokus, swipe, transisi media, field studi kasus opsional tanpa konten rekaan.
-  - **Agentic-TDD**: Red: fokus dan scroll lock bocor saat Escape. Green: dialog dapat ditutup berulang dan fokus kembali.
-  - **Commit Target**: `feat(projects): build accessible case study lightbox (T-33)`
-
-- [ ] **T-34: About dan seksi akhir**
-  - **Persona**: Design Engineer.
-  - **Scope**: Pindah bio, animasi timeline, matriks skill, tilt sertifikat, kontak, navbar progres.
-  - **Agentic-TDD**: Red: bio terkubur dan navbar tak menunjukkan posisi. Green: alur baca dan kontrol bekerja pada mobile dan desktop.
-  - **Commit Target**: `feat(sections): refine about, experience, credentials, and contact (T-34)`
-
-- [ ] **T-35: Shader halftone opsional**
-  - **Persona**: Performance Engineer.
-  - **Scope**: Shader OGL lazy pada desktop pointer fine, DPR terbatas dan pause saat tidak terlihat.
-  - **Agentic-TDD**: Red: WebGL berjalan di mobile. Green: chunk opsional dan fallback tanpa WebGL.
-  - **Commit Target**: `feat(hero): add optional lazy halftone shader (T-35)`
-
-- [ ] **T-36: Tema, SEO, performa, dan QA**
-  - **Persona**: QA Specialist.
-  - **Scope**: Transisi tema, metadata SEO, OG image, sitemap, robots, preload, audit breakpoint, bahasa dan motion.
-  - **Agentic-TDD**: Red: OG dan canonical absen. Green: target Lighthouse dan web vitals dalam plan tercapai.
-  - **Commit Target**: `chore(qa): finish SEO, performance, and runtime gates (T-36)`
+- [x] **T-32: Verifikasi Runtime Live Desktop/Mobile, Sinkronisasi Docs, & Rilis `main`**
+  - **Persona**: QA Verification Specialist.
+  - **Scope**: Sinkronisasi `docs/10-product/prd.md` dan `docs/40-interfaces/frontend/ui-spec.md`, audit nol *em-dash*, `npm run lint`, `npm run build`, uji live Desktop `1440x900` + Mobile `390x844`, dan push `main` untuk auto-deploy GitHub Pages.
+  - **Commit Target**: `chore(qa): update docs, verify kinetic desktop/mobile runtime, and finalize release (T-32)`
